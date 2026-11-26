@@ -1,0 +1,134 @@
+\documentclass[12pt]{article}
+\usepackage{amsmath}
+\setlength{\parskip}{1ex}
+\pagestyle{empty}
+
+\renewcommand{\labelenumi}{\alph{enumi}.}
+\setlength{\unitlength}{0.55cm}
+
+\begin{document}
+
+\noindent Problem {\bf 1811} (February 2009)
+
+\medskip
+
+Given a connected graph $G$ with vertices $v_1, v_2, \dots, v_n$, let $d_{i,j}$ denote the distance from $v_i$ to $v_j$.  (That is, $d_{i,j}$ is the minimal number of edges that must be traversed in traveling from $v_i$ to $v_j$.)  The Wiener index $W(G)$ of $G$ is defined by
+\[
+W(G) = \sum_{1 \le i < j \le n} d_{i,j}.
+\]
+\begin{enumerate}
+\item
+Find the Wiener index for the grid-like graph
+\begin{center}
+\begin{picture}(8.5,1)
+% bottom row
+\put(0,0){\line(1,0){1}}
+\put(1,0){\line(1,0){1}}
+\put(2,0){\line(1,0){1}}
+\put(3,0){\line(1,0){1}}
+\put(4,0){\line(1,0){0.25}}
+\put(4.5,0){\circle*{0.05}}
+\put(4.75,0){\circle*{0.05}}
+\put(5,0){\circle*{0.05}}
+\put(5.25,0){\line(1,0){0.25}}
+\put(5.5,0){\line(1,0){1}}
+\put(6.5,0){\line(1,0){1}}
+\put(7.5,0){\line(1,0){1}}
+% vertical lines
+\put(0,0){\line(0,1){1}}
+\put(1,0){\line(0,1){1}}
+\put(2,0){\line(0,1){1}}
+\put(3,0){\line(0,1){1}}
+\put(4,0){\line(0,1){1}}
+\put(5.5,0){\line(0,1){1}}
+\put(6.5,0){\line(0,1){1}}
+\put(7.5,0){\line(0,1){1}}
+\put(8.5,0){\line(0,1){1}}
+% top row
+\put(0,1){\line(1,0){1}}
+\put(1,1){\line(1,0){1}}
+\put(2,1){\line(1,0){1}}
+\put(3,1){\line(1,0){1}}
+\put(4,1){\line(1,0){0.25}}
+\put(4.5,1){\circle*{0.05}}
+\put(4.75,1){\circle*{0.05}}
+\put(5,1){\circle*{0.05}}
+\put(5.25,1){\line(1,0){0.25}}
+\put(5.5,1){\line(1,0){1}}
+\put(6.5,1){\line(1,0){1}}
+\put(7.5,1){\line(1,0){1}}
+\end{picture}
+\end{center}
+on $2n$ vertices.
+\item
+Find the Wiener index for the comb-like graph
+\begin{center}
+\begin{picture}(8.5,1)
+% bottom row
+\put(0,0){\line(1,0){1}}
+\put(1,0){\line(1,0){1}}
+\put(2,0){\line(1,0){1}}
+\put(3,0){\line(1,0){1}}
+\put(4,0){\line(1,0){0.25}}
+\put(4.5,0){\circle*{0.05}}
+\put(4.75,0){\circle*{0.05}}
+\put(5,0){\circle*{0.05}}
+\put(5.25,0){\line(1,0){0.25}}
+\put(5.5,0){\line(1,0){1}}
+\put(6.5,0){\line(1,0){1}}
+\put(7.5,0){\line(1,0){1}}
+% vertical lines
+\put(0,0){\line(0,1){1}}
+\put(1,0){\line(0,1){1}}
+\put(2,0){\line(0,1){1}}
+\put(3,0){\line(0,1){1}}
+\put(4,0){\line(0,1){1}}
+\put(5.5,0){\line(0,1){1}}
+\put(6.5,0){\line(0,1){1}}
+\put(7.5,0){\line(0,1){1}}
+\put(8.5,0){\line(0,1){1}}
+\end{picture}
+\end{center}
+on $2n$ vertices.
+\end{enumerate}
+
+\medskip
+
+\noindent {\it Solution by Rob Pratt, Raleigh, NC.}
+
+\medskip
+
+\begin{enumerate}
+\item
+Let $a_n$ denote the desired Wiener index, $x$ the top right vertex, and $y$ the bottom right vertex.
+The sum of distances from $x$ to the others in the top row is $\sum_{k=1}^{n-1} k = n(n-1)/2$, from $x$ to $y$ is 1, and from $x$ to the others (excluding $y$) in the bottom row is $\sum_{k=1}^{n-1} (k+1) = (n+2)(n-1)/2$.
+By symmetry, the sum of distances from $y$ to the others in the bottom row is $n(n-1)/2$, and from $y$ to the others (excluding $x$) in the top row is $(n+2)(n-1)/2$.  Hence
+\[
+a_n = a_{n-1} + 2 \left(\frac{n(n-1)}{2} + \frac{(n+2)(n-1)}{2}\right) + 1 = a_{n-1} + 2n^2 - 1.
+\]
+Since $a_0 = 0$, we have
+\[
+a_n = \sum_{k=1}^n (2k^2-1) 
+= 2\cdot \frac{n(n+1)(2n+1)}{6} - n
+= \frac{2n^3+3n^2-2n}{3}.
+\]
+\item 
+Let $b_n$ denote the desired Wiener index.
+The only difference from part a.~is that the distance between each pair of vertices in the top row increases by two units.  Hence
+$b_n = a_n + 2 \binom{n}{2} 
+= (2n^3+6n^2-5n)/3$.
+%The sum of distances from $x$ to the others in the top row is $\sum_{k=1}^{n-1} (k+2) = (n+4)(n-1)/2$, from $x$ to $y$ is 1, and from $x$ to the others in the bottom row is $\sum_{k=1}^{n-1} (k+1) = (n+2)(n-1)/2$.
+%As in part a., the sum of distances from $y$ to the others in the bottom row is $n(n-1)/2$, and from $y$ to the others in the top row is $(n+2)(n-1)/2$.  Hence
+%\[
+%b_n = b_{n-1} + \frac{(n+4)(n-1)}{2} + \frac{n(n-1)}{2} + 2 \cdot \frac{(n+2)(n-1)}{2} + 1 
+%= b_{n-1} + 2n^2 + 2n - 3.
+%\]
+%Since $b_0 = 0$, we have
+%\[
+%b_n = \sum_{k=1}^n (2k^2+2k-3)
+%= 2\cdot \frac{n(n+1)(2n+1)}{6} +2 \cdot\frac{n(n+1)}{2} - 3n
+%= \frac{2n^3+6n^2-5n}{3}.
+%\]
+\end{enumerate}
+
+\end{document}

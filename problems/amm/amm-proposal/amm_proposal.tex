@@ -1,0 +1,46 @@
+\documentclass[12pt]{article}
+\usepackage{amsmath}
+\setlength{\parskip}{1ex}
+\pagestyle{empty}
+
+\begin{document}
+
+\noindent Problem Proposal
+
+\noindent {\it Proposed by Rob Pratt, Raleigh, NC.}
+
+\medskip
+
+A \emph{permutation matrix} is a square 0-1 matrix with exactly one
+1 in each row and column.  A \emph{Sudoku permutation matrix} of
+order $n^2$ is a permutation matrix of order $n^2$ with exactly one
+1 in each of the $n^2$ square submatrices of order $n$ defined as
+follows: entries $(i_1,j_1)$ and $(i_2,j_2)$ belong to the same
+submatrix if both $\lceil i_1/n \rceil = \lceil i_2/n \rceil$ and
+$\lceil j_1/n \rceil = \lceil j_2/n \rceil$. Find the number of
+Sudoku permutation matrices of order $n^2$.
+
+\medskip
+
+\noindent {\it Solution by Rob Pratt, Raleigh, NC.}
+
+\medskip
+
+We show that the number of such matrices is $n!^{2n}$.  For each
+$i=1,\dots,n$ and $j=1,\dots,n$, define the square submatrix
+$S_{ij}$ of order $n$ to consist of entries $(i',j')$ with $\lceil
+i'/n \rceil = i$ and $\lceil j'/n \rceil = j$.  Let $(r_{ij},
+c_{ij}) \in \{1,\dots,n\}^2$ denote the location of the 1 in
+submatrix $S_{ij}$. Note that a Sudoku permutation matrix is
+completely determined by the $r_{ij}$'s and $c_{ij}$'s.
+
+For each $i=1,\dots,n$, the $r_{ij}$'s form a permutation of
+$\{1,\dots,n\}$ since each row contains exactly one 1.  So we have
+$n!$ possibilities for each $i$.  Since these choices are
+independent of $i$, we have $n!^n$ possible assignments of $r_{ij}$
+values.  A similar argument shows that we have $n!^n$ possible
+assignments of $c_{ij}$ values.  Since the $r_{ij}$'s and $c_{ij}$'s
+are independent of each other, we have $(n!^n) (n!^n) = n!^{2n}$
+Sudoku permutation matrices of order $n^2$.
+
+\end{document}

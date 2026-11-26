@@ -1,0 +1,40 @@
+\documentclass[12pt]{article}
+\usepackage{amsmath}
+%\setlength{\parskip}{1ex}
+\pagestyle{empty}
+
+\begin{document}
+
+\noindent Problem {\bf 1216} (January 2022)
+
+\medskip
+
+\noindent
+For an integer $n \ge 3$, find a closed form expression for the number of ways to tile an $n \times n$ square with $1 \times 1$ squares and $(n-1) \times 1$ rectangles (each of which may be placed horizontally or vertically).
+
+\medskip
+
+\noindent {\it Solution by Rob Pratt, Apex, NC.}
+
+\medskip
+
+Each tiling is uniquely determined by its placement of $h$ horizontal and $v$ vertical rectangles.
+%, with the remaining cells covered by $1 \times 1$ squares.
+We consider nine cases.
+\begin{itemize}
+\item $h=0$, $v=0$: There is clearly $1$ such tiling with no rectangles.
+\item $h=1$, $v=1$:
+If the horizontal rectangle $H$ is in row $1$ or $n$, there are $2$ ways to place $H$ and $n+1$ ways to place the vertical rectangle $V$.
+If $H$ is in one of the other $n-2$ rows, there are $2$ ways to place $H$ and $2$ ways to place $V$.
+This case yields $4(n+1)+4(n-2)=8n-4$ tilings.
+\item $h=2$, $v=2$: There are $2$ such tilings, with the horizontal rectangles in rows $1$ and $n$ and the vertical rectangles in columns $1$ and $n$.
+\item $h=0$, $v>0$: Each column has $3$ choices for a vertical rectangle (upper, lower, or empty), but $v>0$ implies that not all columns are empty.  This case yields $3^n-1$ tilings.
+\item $h>0$, $v=0$: Same count as $h=0$, $v>0$.
+\item $h=1$, $v>1$: The horizontal rectangle $H$ must be in row $1$ or $n$, and for each row there are $2$ ways to place $H$.  If the remaining column contains a vertical rectangle $V$, there are $2$ ways to place $V$ and $2^{n-1}-1$ nonempty placements of vertical rectangles in the $n-1$ columns shared with $H$. If the remaining column does not contain a vertical rectangle, there are $2^{n-1}-1-(n-1)$ placements of at least $2$ vertical rectangles.  This case yields $4[2(2^{n-1}-1)+(2^{n-1}-n)]=4(3\cdot 2^{n-1}-n-2)$ tilings.
+\item $h>1$, $v=1$: Same count as $h=1$, $v>1$.
+\item $h\ge 2$, $v>2$: There are $0$ such tilings because the horizontal rectangles block at least $n-2$ columns.
+\item $h>2$, $v\ge 2$: Same count as $h\ge 2$, $v>2$.
+\end{itemize}
+Hence the total number of tilings is $$1+(8n-4)+2+2(3^n-1)+2[4(3\cdot 2^{n-1}-n-2)] = 2\cdot 3^n + 12\cdot 2^n - 19.$$
+
+\end{document}

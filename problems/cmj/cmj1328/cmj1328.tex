@@ -1,0 +1,78 @@
+\documentclass[12pt]{article}
+\usepackage{amsmath}
+\setlength{\parskip}{1ex}
+\pagestyle{empty}
+
+\begin{document}
+
+\noindent Problem {\bf 1328} (May 2026)
+
+\medskip
+
+\noindent
+For $s,t$ positive integers, find the maximum possible area for a triangle bounded by the coordinate axes and a line tangent to
+$$x^{1/s} + y^{1/t} = 1.$$
+
+\medskip
+
+\noindent {\it Solution by Rob Pratt, Apex, NC.}
+
+\medskip
+
+\noindent
+Differentiating implicitly with respect to $x$ yields
+$$\frac{x^{1/s-1}}{s} + \frac{y^{1/t-1}}{t} \frac{dy}{dx} = 0,$$
+%
+equivalently,
+$$\frac{dy}{dx} = -\frac{t x^{1/s-1}}{s y^{1/t-1}},$$
+%
+which implies that the equation of the tangent line at $(x_0,y_0) \in [0,1] \times [0,1]$ is
+$$y - y_0 = -\frac{t x_0^{1/s-1}}{s y_0^{1/t-1}} (x - x_0).$$
+%
+The $x$-intercept is
+$$x = x_0 + \frac{s y_0^{1/t}}{t x_0^{1/s-1}},$$
+%
+and the $y$-intercept is
+$$y = y_0 + \frac{t x_0^{1/s}}{s y_0^{1/t-1}},$$
+%
+so the area of the triangle is
+$$
+\frac{1}{2}
+\left(x_0 + \frac{s y_0^{1/t}}{t x_0^{1/s-1}}\right)
+\left(y_0 + \frac{t x_0^{1/s}}{s y_0^{1/t-1}}\right)
+= 
+\frac{x_0^{1-1/s} y_0^{1-1/t} (t x_0^{1/s} + s y_0^{1/t})^2}{2 s t}.
+$$
+%
+Replacing $y_0$ with $\left(1-x_0^{1/s}\right)^t$ and performing the substitution $u=x_0^{1/s}\in[0,1]$ yields the single-variable area function
+$$
+A(u) =
+\frac{u^{s-1} (1-u)^{t-1} (t u + s (1-u))^2}{2 s t},
+$$
+which is $0$ at the endpoints $u\in\{0,1\}$.
+Because $\log$ is monotonic, maximizing $A(u)$ is equivalent to maximizing
+$$
+\log A(u) =
+(s-1)\log u + (t-1)\log (1-u) + 2 \log(t u + s (1-u)) - \log (2 s t).
+$$
+%
+Differentiating with respect to $u$ yields
+$$
+\frac{d}{du} \log A(u) =
+\frac{s-1}{u} - \frac{t-1}{1-u} + \frac{2 (t-s)}{t u + s (1-u)}.
+$$
+%
+Setting this derivative equal to $0$ yields a quadratic equation with roots $u=s/(s+t)$ and $u=(s-1)/(s-t)$.  The second critical value is at most $0$ if $s<t$, undefined if $s=t$, and at least $1$ if $s>t$, and hence can be discarded.
+Differentiating again with respect to $u$ yields
+$$
+\frac{d^2}{du^2} \log A(u) =
+-\frac{s-1}{u^2} - \frac{t-1}{(1-u)^2} - \frac{2 (t-s)^2}{(t u + s (1-u))^2} \le 0.
+$$
+Hence the maximum area is
+$$
+A\left(\frac{s}{s+t}\right) =
+\frac{\left(\frac{s}{s+t}\right)^{s-1} \left(1-\frac{s}{s+t}\right)^{t-1} \left(t \frac{s}{s+t} + s \left(1-\frac{s}{s+t}\right)\right)^2}{2 s t}
+= \frac{2s^s t^t}{(s+t)^{s+t}}.
+$$
+
+\end{document}

@@ -1,0 +1,34 @@
+\documentclass[12pt]{article}
+\usepackage{amsmath}
+\setlength{\parskip}{1ex}
+\pagestyle{empty}
+
+\begin{document}
+
+\noindent Purdue Problem of the Week\\
+\noindent Problem No.~2 (Fall 2005 Series)
+
+\medskip
+
+Find a number $k > 0$ such that any sequence of real numbers $a_n$,
+$n = 0, 1, 2, \dots$, satisfying $a_{n+2} = k a_{n+1} - a_n$ for all
+$n$ must also satisfy $a_{n+8} = a_n$ for all $n$.
+
+\medskip
+
+\noindent {\it Solution by Rob Pratt, Raleigh, NC.}
+
+\medskip
+
+Note that
+\begin{align*}
+a_{n+4} &= k a_{n+3} - a_{n+2} \\
+&= k (k a_{n+2} - a_{n+1}) - a_{n+2} \\
+&= (k^2-1) a_{n+2} - k a_{n+1} \\
+&= (k^2-1) (k a_{n+1} - a_n) - k a_{n+1} \\
+&= (k^3-2k) a_{n+1} - (k^2-1) a_n.
+\end{align*}
+Taking $k = \sqrt{2}$ yields $a_{n+4} = -a_n$ for all $n$.  Hence
+$a_{n+8} = -a_{n+4} = a_n$ for all $n$.
+
+\end{document}

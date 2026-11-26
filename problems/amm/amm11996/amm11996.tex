@@ -1,0 +1,70 @@
+\documentclass[12pt]{article}
+\usepackage{amsmath,amssymb}
+\setlength{\parskip}{1ex}
+%\pagestyle{empty}
+
+\begin{document}
+
+\noindent Problem {\bf 11996} (August--September 2017)
+
+\medskip
+
+Consider all the tilings of a 2-by-$n$ rectangle comprised of tiles that are either a unit square, a domino, or a right tromino.  Let $f_n$ be the fraction of tiles among all such tilings that are unit squares.  For example, $f_2=4/7$, because 16 out of the 28 tiles in the 11 tilings of a 2-by-2 rectangle are squares.  What is $\lim_{n\to\infty} f_n$?
+
+\medskip
+
+\noindent {\it Solution by Rob Pratt, Washington, DC.}
+
+\medskip
+
+We show that the limit is $2(5+\sqrt{5})/(17+5\sqrt{5})$.  Let $a_n$ be the number of such tilings, and let $b_n$ be the number of {\em fault-free} tilings, where a {\em fault} is a vertical line that divides a 2-by-$n$ tiling into two smaller tilings each of height 2. By inspection, $a_0 = 1$, $b_1 = 2$, $b_2 = 7$, and $b_n = 8$ for $n \ge 3$.  Let $A(z) = \sum_{n=0}^\infty a_n z^n$ and $B(z) = \sum_{n=1}^\infty b_n z^n$ be the generating functions of $a_n$ and $b_n$, respectively.  Then
+\[
+B(z) = 2 z + 7 z^2 + 8 \sum_{n=3}^\infty z^n 
+= 2 z + 7 z^2 + \frac{8 z^3}{1 - z} 
+= \frac{2z + 5z^2 + z^3}{1 - z}.
+\]
+By conditioning on the leftmost fault, we find that $a_n = \sum_{k=1}^n b_k a_{n-k}$ for $n \ge 1$. Hence $\displaystyle{A(z) - a_0 = \sum_{n=1}^\infty \left(\sum_{k=1}^n b_k a_{n-k}\right) z^n = B(z) A(z)}$, which implies
+\[
+A(z) = \frac{1}{1 - B(z)} = \frac{1-z}{(1+z)(1-4z-z^2)}.
+\]
+
+Now let $u_n$ and $t_n$ denote the numbers of unit squares and tiles, respectively, so that $f_n=u_n/t_n$.
+Then $u_0 = 0$, $u_1 = 2$, $t_0 = 0$, and $t_1 = 3$.  We again condition on the leftmost fault to obtain recurrences.  If the leftmost fault occurs at $k=1$, then there are two cases.  Either the tiling begins with a vertical domino that contributes no unit squares for each of the $a_{n-1}$ 2-by-$(n-1)$ tilings to the right of the fault plus $u_{n-1}$ unit squares in total among these tilings, or the tiling begins with two vertically stacked unit squares that contribute two unit squares for each of the $a_{n-1}$ tilings to the right plus $u_{n-1}$ unit squares in total among these tilings.
+By extending this reasoning to all $k \ge 1$, we find that
+\begin{align}\label{urec}
+u_n &= (0 + u_{n-1}) + (2 a_{n-1} + u_{n-1}) + (0 + u_{n-2}) + 4(a_{n-2} + u_{n-2}) + 2(2 a_{n-2} + u_{n-2}) \nonumber \\
+&+ \sum_{k=3}^n \left[2(0 + u_{n-k}) + 4(a_{n-k} + u_{n-k}) + 2(2 a_{n-k} + u_{n-k})\right] \nonumber \\
+&= 2 a_{n-1} + 2 u_{n-1} + 8 a_{n-2} + 7 u_{n-2} + 8 \sum_{k=3}^n (a_{n-k} + u_{n-k})
+\end{align}
+for $n \ge 2$.
+Similarly, we obtain
+\begin{align}\label{trec}
+t_n &= (a_{n-1} + t_{n-1}) + (2 a_{n-1} + t_{n-1}) + 5(2 a_{n-2} + t_{n-2}) + 2(3 a_{n-2} + t_{n-2}) \nonumber \\
+&+ \sum_{k=3}^n \left[2((k-1)a_{n-k} + t_{n-k}) + 4(k a_{n-k} + t_{n-k}) + 2((k+1)a_{n-k} + t_{n-k})\right] \nonumber \\
+&= 3 a_{n-1} + 2 t_{n-1} + 16 a_{n-2} + 7 t_{n-2} + 8 \sum_{k=3}^n (k a_{n-k} + t_{n-k})
+\end{align}
+for $n \ge 2$.  Let $U(z) = \sum_{n=0}^\infty u_n z^n$ and $T(z) = \sum_{n=0}^\infty t_n z^n$ be the generating functions of $u_n$ and $t_n$, respectively.  Then \eqref{urec} implies that
+\begin{align*}
+& U(z) - u_0 - u_1 z \\
+&= 2z(A(z) - a_0) + 2z(U(z) - u_0) + 8z^2 A(z) + 7z^2 U(z) + 8\sum_{k=3}^\infty z^k (A(z) + U(z)).
+\end{align*}
+Hence
+\[
+U(z) = \frac{2z+6z^2}{1-3z-5z^2-z^3} A(z) = \frac{2z+4z^2-6z^3}{(1+z)^2 (1-4z-z^2)^2},
+\]
+and partial fraction decomposition yields $u_n \approx (5+\sqrt{5})(2+\sqrt{5})^n n/20$.  Likewise,
+\eqref{trec} implies that
+%\begin{align*}
+%& T(z) - t_0 - t_1 z \\
+%&= 3z(A(z) - a_0) + 2z(T(z) - t_0) + 16z^2 A(z) + 7z^2 T(z) + 8\sum_{k=3}^\infty z^k (k A(z) + T(z)).
+%\end{align*}
+%Hence
+\[
+T(z) = \frac{3z+10z^2-5z^3}{(1-z)(1-3z-5z^2-z^3)} A(z) = \frac{3z+10z^2-5z^3}{(1+z)^2 (1-4z-z^2)^2},
+\]
+which yields $t_n \approx (17+5\sqrt{5})(2+\sqrt{5})^n n/40$.  Therefore,
+\[
+f_n = \frac{u_n}{t_n} \approx \frac{(5+\sqrt{5})(2+\sqrt{5})^n n/20}{(17+5\sqrt{5})(2+\sqrt{5})^n n/40} = \frac{2(5+\sqrt{5})}{17+5\sqrt{5}}.
+\]
+
+\end{document}

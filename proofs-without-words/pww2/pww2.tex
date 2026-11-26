@@ -1,0 +1,197 @@
+\documentclass[12pt]{article}
+\usepackage{amsmath,tikz,verbatim,amsthm}
+\usetikzlibrary{matrix,shapes,arrows}
+\pagestyle{empty}
+
+\begin{document}
+
+\begin{center}
+%\Large
+Proof Without Words: Counting Postgame Handshakes Between Two $n$-Person Teams
+\end{center}
+
+\begin{comment}
+\begin{flushright}
+Rob Pratt\\
+Apex, NC  27502\\
+\end{flushright}
+\end{comment}
+
+%\medskip
+
+\newtheorem*{thm}{Theorem}
+\begin{thm}
+For integer $n \ge 0$,
+$1 + 2 + \dots + (n-1) + n + (n-1) + \dots + 2 + 1 = n^2$.
+\end{thm}
+
+%\noindent
+\begin{proof}\
+\begin{center}
+\begin{tikzpicture}
+\matrix[matrix of math nodes
+,row sep=0.15in
+,every node/.style={draw=none}
+]
+{
+\node (bn) {$n$}; & \node (bnm1) {$n-1$}; & \node (bdots) {$\cdots$}; & \node (b2) {2}; & \node (b1) {1}; \\
+& & & & \node (a1) {1}; & \node (a2) {2}; & \node (adots) {$\cdots$}; & \node (anm1) {$n-1$}; & \node (an) {$n$}; \\
+};
+\path
+(a1) edge (b1)
+;
+\end{tikzpicture}
+\end{center}
+\begin{center}
+\begin{tikzpicture}
+\matrix[matrix of math nodes
+,row sep=0.15in
+,every node/.style={draw=none}
+]
+{
+\node (bn) {$n$}; & \node (bnm1) {$n-1$}; & \node (bdots) {$\cdots$}; & \node (b2) {2}; & \node (b1) {1}; \\
+& & & \node (a1) {1}; & \node (a2) {2}; & \node (adots) {$\cdots$}; & \node (anm1) {$n-1$}; & \node (an) {$n$}; \\
+};
+\path
+(a1) edge (b2)
+(a2) edge (b1)
+;
+\end{tikzpicture}
+\end{center}
+\begin{center}
+\begin{tikzpicture}
+\matrix[matrix of math nodes
+,row sep=0.15in
+,every node/.style={draw=none}
+]
+{
+\node (bn) {$n$}; & \node (bnm1) {$n-1$}; & \node (bdots) {$\cdots$}; & \node (b2) {2}; & \node (b1) {1}; \\
+& \node (a1) {1}; & \node (a2) {2}; & \node (adots) {$\cdots$}; & \node (anm1) {$n-1$}; & \node (an) {$n$}; \\
+};
+\path
+(a1) edge (bnm1)
+(a2) edge (bdots)
+(adots) edge (b2)
+(anm1) edge (b1)
+;
+\end{tikzpicture}
+\end{center}
+\begin{center}
+\begin{tikzpicture}
+\matrix[matrix of math nodes
+,row sep=0.15in
+,every node/.style={draw=none}
+]
+{
+\node (bn) {$n$}; & \node (bnm1) {$n-1$}; & \node (bdots) {$\cdots$}; & \node (b2) {2}; & \node (b1) {1}; \\
+\node (a1) {1}; & \node (a2) {2}; & \node (adots) {$\cdots$}; & \node (anm1) {$n-1$}; & \node (an) {$n$}; \\
+};
+\path
+(a1) edge (bn)
+(a2) edge (bnm1)
+(adots) edge (bdots)
+(anm1) edge (b2)
+(an) edge (b1)
+;
+\end{tikzpicture}
+\end{center}
+\begin{center}
+\begin{tikzpicture}
+\matrix[matrix of math nodes
+,row sep=0.15in
+,every node/.style={draw=none}
+]
+{
+& \node (bn) {$n$}; & \node (bnm1) {$n-1$}; & \node (bdots) {$\cdots$}; & \node (b2) {2}; & \node (b1) {1}; \\
+\node (a1) {1}; & \node (a2) {2}; & \node (adots) {$\cdots$}; & \node (anm1) {$n-1$}; & \node (an) {$n$}; \\
+};
+\path
+(a2) edge (bn)
+(adots) edge (bnm1)
+(anm1) edge (bdots)
+(an) edge (b2)
+;
+\end{tikzpicture}
+\end{center}
+\begin{center}
+\begin{tikzpicture}
+\matrix[matrix of math nodes
+,row sep=0.15in
+,every node/.style={draw=none}
+]
+{
+& & & \node (bn) {$n$}; & \node (bnm1) {$n-1$}; & \node (bdots) {$\cdots$}; & \node (b2) {2}; & \node (b1) {1}; \\
+\node (a1) {1}; & \node (a2) {2}; & \node (adots) {$\cdots$}; & \node (anm1) {$n-1$}; & \node (an) {$n$}; \\
+};
+\path
+(anm1) edge (bn)
+(an) edge (bnm1)
+;
+\end{tikzpicture}
+\end{center}
+\begin{center}
+\begin{tikzpicture}
+\matrix[matrix of math nodes
+,row sep=0.15in
+,every node/.style={draw=none}
+]
+{
+& & & & \node (bn) {$n$}; & \node (bnm1) {$n-1$}; & \node (bdots) {$\cdots$}; & \node (b2) {2}; & \node (b1) {1}; \\
+\node (a1) {1}; & \node (a2) {2}; & \node (adots) {$\cdots$}; & \node (anm1) {$n-1$}; & \node (an) {$n$}; \\
+};
+\path
+(an) edge (bn)
+;
+\end{tikzpicture}
+\end{center}
+\[=\]
+\begin{center}
+\begin{tikzpicture}
+\matrix[matrix of math nodes
+,row sep=0.5in
+,column sep=0.15in
+,every node/.style={draw=none}
+]
+{
+\node (bn) {$n$}; & \node (bnm1) {$n-1$}; & \node (bdots) {$\cdots$}; & \node (b2) {2}; & \node (b1) {1}; \\
+\node (a1) {1}; & \node (a2) {2}; & \node (adots) {$\cdots$}; & \node (anm1) {$n-1$}; & \node (an) {$n$}; \\
+};
+\path
+(a1) edge (b1)
+(a1) edge (b2)
+%(a1) edge (bdots)
+(a1) edge (bnm1)
+(a1) edge (bn)
+(a2) edge (b1)
+(a2) edge (b2)
+%(a2) edge (bdots)
+(a2) edge (bnm1)
+(a2) edge (bn)
+%(adots) edge (b1)
+%(adots) edge (b2)
+%(adots) edge (bdots)
+%(adots) edge (bnm1)
+%(adots) edge (bn)
+(anm1) edge (b1)
+(anm1) edge (b2)
+%(anm1) edge (bdots)
+(anm1) edge (bnm1)
+(anm1) edge (bn)
+(an) edge (b1)
+(an) edge (b2)
+%(an) edge (bdots)
+(an) edge (bnm1)
+(an) edge (bn)
+;
+\end{tikzpicture}
+\end{center}
+\end{proof}
+
+\noindent
+Generalization to teams of size $m$ and $n$, with $m \ge n \ge 0$:
+\[
+1 + 2 + \dots + (n-1) + n(m-n+1) + (n-1) + \dots + 2 + 1 = m n.
+\]
+
+
+\end{document}

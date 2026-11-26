@@ -1,0 +1,58 @@
+\documentclass[12pt]{article}
+\usepackage{amsmath}
+\setlength{\parskip}{1ex}
+%\pagestyle{empty}
+
+\newcommand{\Fix}{\text{Fix}}
+
+\begin{document}
+
+\noindent Problem {\bf 1836} (February 2010)
+
+\medskip
+
+Let $n \ge 3$ be a natural number.  Find how many pairwise non-congruent triangles are there among the $\binom{n}{3}$ triangles formed by selecting three vertices of a regular $n$-gon.
+
+\medskip
+
+\noindent {\it Solution by Rob Pratt, Raleigh, NC.}
+
+\medskip
+
+We apply the Cauchy-Frobenius-Burnside Theorem, which states that
+the number of equivalence classes of a finite set $X$ under the
+action of a finite group $G$ is
+\[\frac{1}{\left|G\right|} \sum_{g \in G} \left|\Fix(g)\right|,\]
+where $\Fix(g) = \left\{x \in X: g \cdot x = x\right\}$ is the set
+of fixed points of $g \in G$.
+We take $G$ to be the dihedral group of order $2n$ and $X$ to be the set of $\binom{n}{3}$ triangles.
+
+The identity element fixes all of $X$.  If $3|n$, the rotations of 120 degrees and 240 degrees each fix $n/3$ triangles.  No other rotations fix any triangles.  If $n$ is odd, the $n$ reflections each fix $(n-1)/2$ triangles.  If $n$ is even, the $n/2$ vertex-reflections each fix $n-2$ triangles, and the $n/2$ side-reflections fix no triangles.
+So the number of non-congruent triangles is
+\begin{align*}
+&\frac{1}{2n}\begin{cases}
+\left(\binom{n}{3}+[3|n]\frac{2n}{3}+\frac{n(n-1)}{2}\right) &\text{if $n$ is odd}, \\
+\left(\binom{n}{3}+[3|n]\frac{2n}{3}+\frac{n(n-2)}{2}\right) &\text{if $n$ is even}
+\end{cases}\\
+&= \frac{n^2-1}{12} + \frac{[3|n]}{3} - \frac{[2|n]}{4} \\
+&= \frac{n^2-1}{12} + \frac{1+\omega^n+\omega^{2n}}{9} - \frac{1+(-1)^n}{8} \\
+&= \frac{n^2}{12} + \frac{\omega^n+\omega^{2n}}{9} - \frac{(-1)^n}{8} - \frac{7}{72},
+\end{align*}
+where $\omega=\exp(2 \pi i / 3)$ is the principal cube root of unity.
+Since
+\[
+\left|\frac{\omega^n+\omega^{2n}}{9} - \frac{(-1)^n}{8} - \frac{7}{72}\right| \le
+\frac{2}{9} + \frac{1}{8} + \frac{7}{72} = \frac{4}{9} < \frac{1}{2},
+\]
+the formula can be expressed more simply as the nearest integer to $n^2/12$.
+
+\begin{itemize}
+\item This problem is well known, and a classical approach is to associate the non-congruent triangles with partitions of $n$ into exactly three parts.  Such partitions have a bijective correspondence with partitions of $n$ with largest part 3 and hence have ordinary generating function
+    \[
+    \frac{z^3}{(1-z)(1-z^2)(1-z^3)} = \frac{z^3}{(1-z)^3(1+z)(1-\omega z)(1-\omega^2 z)},
+    \]
+    which we can expand using partial fractions and obtain the explicit formula derived earlier.  This method is applied in J.H.~van Lint and R.M.~Wilson, \emph{A Course in Combinatorics}, Example 15.1, and H.S.~Wilf, \emph{generatingfunctionology}, Exercise 3.21.
+\item The problem also appeared as Problem 3893 in \emph{The American Mathematical Monthly} {\bf 45} (1938).
+\end{itemize}
+
+\end{document}

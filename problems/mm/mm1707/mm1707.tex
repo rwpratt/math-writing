@@ -1,0 +1,47 @@
+\documentclass[12pt]{article}
+\usepackage{amsmath}
+\setlength{\parskip}{1ex}
+\pagestyle{empty}
+
+\begin{document}
+
+\noindent Problem {\bf 1707} (December 2004)
+
+\medskip
+
+Let $k$ and $n$ be positive integers.  Evaluate
+\[\sum_{j=1}^n \left( \frac{jk}{n-j+k} \prod_{r=1}^{j-1} \frac{n-r}{n-r+k} \right).\]
+
+\medskip
+
+\noindent {\it Solution by Rob Pratt, Raleigh, NC.}
+
+\medskip
+
+First note that
+\[\sum_{j=1}^n j \binom{k+n-j-1}{k-1} = \binom{k+n}{k+1},\]
+which can be proved combinatorially by counting the number of
+$(k+1)$-subsets of $\{0,1,\dots,k+n-1\}$ in two different ways.
+The right-hand side is clear.  The left-hand side is obtained by
+conditioning on the second smallest element $j$ of the subset. (We
+then have $j$ choices $\{0,1,\dots,j-1\}$ for the smallest element
+and must choose the remaining $(k+1)-2$ elements from among
+$\{j+1,j+2,\dots,k+n-1\}$.) Now the sum in the problem statement
+can be rewritten as
+\begin{align*}
+&\quad \sum_{j=1}^n \left( j k \left( \prod_{r=1}^{j-1} (n-r)
+\right)
+\left( \prod_{r=1}^j \frac{1}{k+n-r} \right) \right) \\
+%= \sum_{j=1}^n \left( j k \frac{(n-1)!}{(n-j)!} \frac{(n-j-1+k)!}{(n-1+k)!} \right) \\
+&= \sum_{j=1}^n \left( j \frac{k!}{(k-1)!} \frac{(n-1)!}{(n-j)!} \frac{(k+n-j-1)!}{(k+n-1)!}
+   \right)
+\\&
+= \binom{k+n-1}{k}^{-1} \sum_{j=1}^n j \binom{k+n-j-1}{k-1} \\
+&= \binom{k+n-1}{k}^{-1} \binom{k+n}{k+1}
+%\\&
+%= \binom{k+n-1}{k}^{-1} \frac{k+n}{k+1} \binom{k+n-1}{k}
+%\\&
+= \frac{k+n}{k+1}.
+\end{align*}
+
+\end{document}

@@ -1,0 +1,67 @@
+\documentclass[12pt]{article}
+\usepackage{amsmath}
+\setlength{\parskip}{1ex}
+\pagestyle{empty}
+
+\begin{document}
+
+\noindent Problem {\bf 907} (September 2009)
+
+\medskip
+
+\noindent
+For each nonnegative integer $n$, let
+\[
+a_n = \left(\sum_{j=0}^n Q_j\right)^2 - \sum_{j=0}^n Q_{2j+1},
+\]
+where $Q_n$ is the $n$th Pell-Lucas number; that is $Q_0 =2$, $Q_1 = 2$, and $Q_n = 2 Q_{n-1} + Q_{n-2}$ for $n \ge 2$.  Evaluate
+\[
+\sum_{n=0}^\infty \frac{a_n}{n!}.
+\]
+
+\medskip
+
+\noindent {\it Solution by Rob Pratt, Raleigh, NC.}
+
+\medskip
+
+The recurrence for $Q_n$ has characteristic equation $r^2 - 2r - 1 = 0$, with distinct roots $r = 1 \pm \sqrt{2}$.  The initial conditions then imply that $Q_n = (1+\sqrt{2})^n + (1-\sqrt{2})^n$.  Hence
+\begin{align*}
+\sum_{j=0}^n Q_j 
+&= \sum_{j=0}^n (1+\sqrt{2})^j + \sum_{j=0}^n (1-\sqrt{2})^j \\
+&= \frac{(1+\sqrt{2})^{n+1}-1}{(1+\sqrt{2})-1} + \frac{(1-\sqrt{2})^{n+1}-1}{(1-\sqrt{2})-1}
+= \frac{(1+\sqrt{2})^{n+1} - (1-\sqrt{2})^{n+1}}{\sqrt{2}}.
+\end{align*}
+Similarly,
+\begin{align*}
+\sum_{j=0}^n Q_{2j+1}
+&= \sum_{j=0}^n (1+\sqrt{2})^{2j+1} + \sum_{j=0}^n (1-\sqrt{2})^{2j+1} \\
+&= (1+\sqrt{2}) \frac{(1+\sqrt{2})^{2(n+1)}-1}{(1+\sqrt{2})^2-1} + (1-\sqrt{2}) \frac{(1-\sqrt{2})^{2(n+1)}-1}{(1-\sqrt{2})^2-1} \\
+&= \frac{(1+\sqrt{2})^{2(n+1)} + (1-\sqrt{2})^{2(n+1)} - 2}{2}.
+\end{align*}
+Therefore,
+%\begin{align*}
+%a_n 
+%&= \left(\sum_{j=0}^n Q_j\right)^2 - \sum_{j=0}^n Q_{2j+1} \\
+%&= \left(\frac{(1+\sqrt{2})^{n+1} - (1-\sqrt{2})^{n+1}}{\sqrt{2}}\right)^2 
+%- \frac{(1+\sqrt{2})^{2(n+1)} + (1-\sqrt{2})^{2(n+1)} - 2}{2} \\
+%&= \frac{(1+\sqrt{2})^{2(n+1)} + (1-\sqrt{2})^{2(n+1)} - 2(-1)^{n+1}}{2}
+%- \frac{(1+\sqrt{2})^{2(n+1)} + (1-\sqrt{2})^{2(n+1)} - 2}{2} \\
+%&= \frac{-2(-1)^{n+1} + 2}{2}
+%= 1 + (-1)^n
+%=
+%\begin{cases}
+%2 & \text{if $n$ is even},\\
+%0 & \text{if $n$ is odd}.\\
+%\end{cases}
+%\end{align*}
+\[
+a_n
+= \left(\frac{(1+\sqrt{2})^{n+1} - (1-\sqrt{2})^{n+1}}{\sqrt{2}}\right)^2
+- \frac{(1+\sqrt{2})^{2(n+1)} + (1-\sqrt{2})^{2(n+1)} - 2}{2},
+\]
+which simplifies to
+$1 + (-1)^n$, so
+$\displaystyle{\sum_{n=0}^\infty \frac{a_n}{n!} = \sum_{n=0}^\infty \frac{1}{n!} + \sum_{n=0}^\infty \frac{(-1)^n}{n!} = e + e^{-1}}$.
+
+\end{document}

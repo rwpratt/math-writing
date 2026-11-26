@@ -1,0 +1,38 @@
+\documentclass[12pt]{article}
+\usepackage{amsmath,amssymb}
+\setlength{\parskip}{1ex}
+\pagestyle{empty}
+
+\begin{document}
+
+\noindent Problem {\bf 2111} (February 2021)
+
+\medskip
+
+\noindent
+Evaluate
+$$\sum_{n=0}^\infty \frac{\binom{4n}{2n}}{4^{2n}(2n+1)(2n+2)}.$$
+\medskip
+
+\noindent {\it Solution by Rob Pratt, Apex, NC.}
+
+\medskip
+
+\noindent
+It is well known that
+$$\sum_{n=0}^\infty \binom{2n}{n}x^n = \frac{1}{\sqrt{1-4x}}$$
+for $x\in[-1/4,1/4)$.
+Integrating both sides with respect to $x$ yields
+$$\sum_{n=0}^\infty \binom{2n}{n}\frac{x^{n+1}}{n+1} = -\frac{1}{2}\sqrt{1-4x}+\frac{1}{2}.$$
+Integrating again yields
+$$\sum_{n=0}^\infty \binom{2n}{n}\frac{x^{n+2}}{(n+1)(n+2)} = \frac{1}{12}(1-4x)^{3/2}+\frac{x}{2}-\frac{1}{12}.$$
+Hence
+\begin{align*}
+\sum_{n=0}^\infty \binom{4n}{2n}\frac{x^{2n+2}}{(2n+1)(2n+2)}
+&= \sum_{n=0}^\infty \binom{2n}{n}\frac{x^{n+2}}{(n+1)(n+2)}\cdot\frac{1+(-1)^n}{2} \\
+&= \frac{(1-4x)^{3/2}+(1+4x)^{3/2}}{24}-\frac{1}{12}.
+\end{align*}
+In particular, substituting $x=-1/4$ implies that
+$$\sum_{n=0}^\infty \frac{\binom{4n}{2n}}{4^{2n}(2n+1)(2n+2)}=16\left(\frac{2^{3/2}+0^{3/2}}{24}-\frac{1}{12}\right)=\frac{4}{3}(\sqrt{2}-1).$$
+
+\end{document}

@@ -1,0 +1,88 @@
+\documentclass[12pt]{article}
+\usepackage{amsmath,tikz,verbatim}
+\usetikzlibrary{matrix,shapes,arrows}
+\setlength{\parskip}{1ex}
+\pagestyle{empty}
+
+\begin{document}
+
+\noindent Problem {\bf 1953} (October 2014)
+
+\medskip
+
+\noindent
+Given a graph $G=(V,E)$, a \emph{perfect matching} $M$ of $G$ is a subset of the set of edges $E$ such that every vertex $v \in V$ lies on exactly one edge in $M$.  Prove that for each positive integer $n$ there is a planar connected graph $G$ whose total number of perfect matchings is equal to $n$.
+
+\medskip
+
+\noindent {\it Solution by Rob Pratt, Niskayuna, NY.}
+
+\medskip
+
+Let $G$ be the graph with vertex set $V = \{0,1,\dots,2n+1\}$ and edge set
+\[
+E = \bigcup_{i=1}^n \left\{\{0,i\},\{i,n+i\},\{n+i,2n+1\}\right\}.
+\]
+The embedding below shows that $G$ is planar and connected.  Each perfect matching $M$ is uniquely determined by which one of the $n$ edges of the form $\{0,i\}$ is used.  Explicitly, if $\{0,i\} \in M$, then $\{i,n+i\} \not\in M$, which implies that $\{n+i,2n+1\} \in M$, and then the remaining $n-1$ edges not incident to vertices 0 and $2n+1$ must appear in $M$.
+
+\begin{comment}
+\begin{center}
+\begin{tikzpicture}
+\matrix[matrix of math nodes
+,row sep=0.3in
+,column sep=1in
+,every node/.style={draw,circle,minimum size=0.6in}
+]
+{
+\node (0) {0}; & \node (1) {1}; & \node (np1) {$n+1$}; & \node (2np1) {$2n+1$}; \\
+               & \node (2) {2}; & \node (np2) {$n+2$}; \\
+               & \node [draw=none] {\vdots}; & \node [draw=none] {\vdots}; \\
+               & \node (n) {$n$}; & \node (2n) {$2n$}; \\
+};
+\path
+(0) edge (1)
+(0) edge (2)
+(0) edge (n)
+(1) edge (np1)
+(2) edge (np2)
+(n) edge (2n)
+(np1) edge (2np1)
+(np2) edge (2np1)
+(2n) edge (2np1)
+;
+\end{tikzpicture}
+\end{center}
+\end{comment}
+
+\begin{center}
+\begin{tikzpicture}
+\matrix[matrix of math nodes
+,row sep=0.15in
+,column sep=0.8in
+,every node/.style={draw,circle,minimum size=0.6in}
+]
+{
+               & \node (1) {1}; & \node (np1) {$n+1$}; \\
+               & \node (2) {2}; & \node (np2) {$n+2$}; \\
+\node (0) {0}; & \node [draw=none] {\vdots}; & \node [draw=none] {\vdots}; & \node (2np1) {$2n+1$}; \\
+               & \node (nm1) {$n-1$}; & \node (2nm1) {$2n-1$}; \\
+               & \node (n) {$n$}; & \node (2n) {$2n$}; \\
+};
+\path
+(0) edge (1)
+(0) edge (2)
+(0) edge (nm1)
+(0) edge (n)
+(1) edge (np1)
+(2) edge (np2)
+(nm1) edge (2nm1)
+(n) edge (2n)
+(np1) edge (2np1)
+(np2) edge (2np1)
+(2nm1) edge (2np1)
+(2n) edge (2np1)
+;
+\end{tikzpicture}
+\end{center}
+
+\end{document}

@@ -1,0 +1,44 @@
+\documentclass[12pt]{article}
+\usepackage{amsmath,amssymb}
+\setlength{\parskip}{1ex}
+\pagestyle{empty}
+
+\begin{document}
+
+\noindent Problem {\bf 2159} (December 2022)
+
+\medskip
+
+\noindent
+Two players, $A$ and $B$, alternately throw a pair of dice with $A$ going first.  Let $a,b\in\{2,3,\dots,12\}$ be fixed.  Player $A$ wins by having a roll worth $a$ points before player $B$ has a roll worth $b$ points.  Otherwise, player $B$ wins.
+
+What is the probability that player $A$ wins?
+
+\medskip
+
+\noindent {\it Solution by Rob Pratt, Apex, NC.}
+
+\medskip
+
+\noindent
+For $r\in\{2,3,\dots,12\}$, let $p_r=(6-|r-7|)/36$ be the probability of rolling $r$ points, let $\mathbb{P}_A(r)=p_r$ be the probability that player $A$ rolls $r$ points, and let $\mathbb{P}_B(r)=p_r$ be the probability that player $B$ rolls $r$ points.  Let $w$ be the probability that player $A$ wins.  We compute $w$ by conditioning on the first two throws:
+\begin{itemize}
+\item If player $A$ rolls $a$ points in the first throw, then player $A$ wins.
+\item If player $A$ does not roll $a$ points in the first throw and player $B$ rolls $b$ points in the next throw, then player $B$ wins.
+\item Otherwise, the game essentially starts over with player $A$'s second throw.
+\end{itemize}
+Hence
+%$$w = 1\mathbb{P}_A(a) + 0(1-\mathbb{P}_A(a))\mathbb{P}_B(b) + w (1-\mathbb{P}_A(a))(1-\mathbb{P}_B(b)) = p_a + w(1-p_a)(1-p_b).$$
+\begin{align*}
+w &= 1\mathbb{P}_A(a) + 0(1-\mathbb{P}_A(a))\mathbb{P}_B(b) + w (1-\mathbb{P}_A(a))(1-\mathbb{P}_B(b)) \\
+&= p_a + w(1-p_a)(1-p_b).
+\end{align*}
+Solving for $w$ yields
+\begin{align*}
+w &= \frac{p_a}{1-(1-p_a)(1-p_b)} \\
+&= \frac{p_a}{p_a + p_b - p_a p_b} \\
+&= \frac{1}{1 + p_b/p_a - p_b} \\
+&= \frac{1}{1 + (6-|b-7|)/(6-|a-7|) - (6-|b-7|)/36}.
+\end{align*}
+
+\end{document}

@@ -1,0 +1,33 @@
+\documentclass[12pt]{article}
+\usepackage{amsmath,amssymb}%,enumerate}
+\setlength{\parskip}{1ex}
+\pagestyle{empty}
+
+\begin{document}
+
+\renewcommand\labelenumi{(\roman{enumi})}
+
+\noindent Problem {\bf 2050} (June 2018)
+
+\medskip
+
+\noindent
+Find the number of sequences $a_1,a_2,\dots,a_9$ in $\{1,2,3\}$ such that
+\begin{enumerate}%[(i)]
+  \item $a_1 = a_2 = 1$, and
+  \item the nine pairs $(a_1,a_2),(a_2,a_3),\dots,(a_8,a_9),(a_9,a_1)$ are the same as the nine pairs $(1,1), (1,2), \dots, (3,2), (3,3)$ in some order.
+\end{enumerate}
+
+\medskip
+
+\noindent {\it Solution by Rob Pratt, Apex, NC.}
+
+\medskip
+
+The problem asks for the number of \emph{de Bruijn sequences} of order $n$ over an alphabet of $k$ symbols, where $n=2$ and $k=3$.  In \cite{aeb1951}, the general formula is shown to be $k!^{k^{n-1}}/k^n$, which yields $3!^{3^{2-1}}/3^2 = 216/9 = 24$.
+
+\begin{thebibliography}{1}
+\bibitem{aeb1951} T.~van Aardenne-Ehrenfest and N.G.~de Bruijn, Circuits and Trees in Oriented Linear Graphs, {\it Simon Stevin} {\bf 28} (1951) 203--217. 
+\end{thebibliography}
+
+\end{document}

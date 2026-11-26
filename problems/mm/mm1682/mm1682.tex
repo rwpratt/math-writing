@@ -1,0 +1,137 @@
+\documentclass[12pt]{article}
+\usepackage{amsmath,amsfonts,verbatim}
+\setlength{\parskip}{1ex}
+%\pagestyle{empty}
+
+\begin{document}
+
+\enlargethispage*{1.5in} \vspace*{-.75in}
+
+\noindent Problem {\bf 1682} (December 2003)
+
+\medskip
+
+Let $n$ be a positive integer.  Prove that
+\[\sum_{j=1}^n \frac{1}{\binom{n}{j}} = \frac{n+1}{2^n}
+\sum_{j=0}^{n-1} \frac{2^j}{j+1}
+\]
+
+\medskip
+
+\noindent {\it Solutions by Rob Pratt, Chapel Hill, NC.}
+
+\medskip
+
+\noindent {\bf Solution I}
+
+Let $a_n$ and $b_n$ denote the two sides of the identity.  Then
+$b_1 = 1$ and
+\begin{comment}
+\begin{align*} b_n &= \frac{n+1}{2^n}
+\sum_{j=0}^{n-1} \frac{2^j}{j+1} \\
+&= \frac{n+1}{2^n} \left(\sum_{j=0}^{n-2} \frac{2^j}{j+1} +
+\frac{2^{n-1}}{n} \right) \\
+&= \frac{n+1}{2^n} \left(\frac{2^{n-1}}{n}\,b_{n-1}  +
+\frac{2^{n-1}}{n} \right) \\
+&= \frac{n+1}{2n}(b_{n-1} + 1).
+\end{align*}
+\end{comment}
+\[b_n
+%= \frac{n+1}{2^n} \sum_{j=0}^{n-1} \frac{2^j}{j+1}
+= \frac{n+1}{2^n} \left(\sum_{j=0}^{n-2} \frac{2^j}{j+1} +
+\frac{2^{n-1}}{n} \right) = \frac{n+1}{2^n}
+\left(\frac{2^{n-1}}{n}\,b_{n-1}  + \frac{2^{n-1}}{n} \right) =
+\frac{n+1}{2n}(b_{n-1} + 1).\]
+%Equivalently, $2n\, b_n = (n+1)(b_{n-1}+1)$.
+Clearly, $a_1=1$. We show that $2n\, a_n - (n+1)a_{n-1} = 1+n$, so
+that $a_n$ and $b_n$ satisfy the same recurrence and initial
+condition and hence are equal.
+
+It is well known that $\displaystyle{\int_0^1 t^p
+(1-t)^q\,\mathrm{d}t = \frac{1}{(p+q+1) \binom{p+q}{p}}}$ for
+nonnegative integers $p$ and $q$. Taking $p=j$ and $q=n-j$, we
+have
+\begin{align*}
+a_n %&= \sum_{j=1}^n \frac{1}{\binom{n}{j}} \\
+&= \sum_{j=1}^n (n+1) \int_0^1 t^j (1-t)^{n-j}\,\mathrm{d}t \\
+&= (n+1) \int_0^1 (1-t)^n \sum_{j=1}^n \left(\frac{t}{1-t}\right)^j\,\mathrm{d}t \\
+%&= (n+1) \int_0^1 (1-t)^n \frac{\frac{t}{1-t} - {\left(\frac{t}{1-t}\right)^{n+1}}}{1-\frac{t}{1-t}}\,\mathrm{d}t \\
+&= (n+1) \int_0^1 \frac{t(1-t)^n - t^{n+1}}{1-2t}\,\mathrm{d}t.
+\end{align*}
+\begin{comment}
+\[a_n = \sum_{j=1}^n \frac{1}{\binom{n}{j}}
+= (n+1) \int_0^1 (1-t)^n \sum_{j=1}^n
+\left(\frac{t}{1-t}\right)^j\,\mathrm{d}t = (n+1) \int_0^1
+\frac{t(1-t)^n - t^{n+1}}{1-2t}\,\mathrm{d}t.
+\]
+\end{comment}
+Therefore,
+\begin{align*}
+2n\, a_n  - (n+1)a_{n-1} &= 2n(n+1) \int_0^1 \frac{t(1-t)^n -
+t^{n+1}}{1-2t}\,\mathrm{d}t - (n+1) n \int_0^1 \frac{t(1-t)^{n-1}
+- t^n}{1-2t}\,\mathrm{d}t \\
+&= n(n+1) \int_0^1 \frac{2t(1-t)^n-2t^{n+1}-t(1-t)^{n-1}+t^n}{1-2t}\,\mathrm{d}t \\
+%&= n(n+1) \int_0^1 \frac{(2t(1-t)^n-t(1-t)^{n-1})+(-2t^{n+1}+t^n)}{1-2t}\,\mathrm{d}t \\
+&= n(n+1) \int_0^1 \frac{t(1-t)^{n-1}(1-2t)+t^n(1-2t)}{1-2t}\,\mathrm{d}t \\
+&= n(n+1) \int_0^1 (t(1-t)^{n-1}+t^n)\,\mathrm{d}t \\
+%&= n(n+1) \left(\int_0^1 (1-u)u^{n-1}\,\mathrm{d}u + \int_0^1 t^n\,\mathrm{d}t \right) \\
+%&= n(n+1) \left(\int_0^1 (u^{n-1}-u^n)\,\mathrm{d}u + \frac{1}{n+1} \right) \\
+%&= n(n+1) \left(\frac{1}{n} - \frac{1}{n+1} + \frac{1}{n+1} \right) = n + 1.
+&= n(n+1) \left(\frac{1}{(n+1)\binom{n}{1}} + \frac{1}{n+1}
+\right) = 1 + n.
+\end{align*}
+
+
+\newpage
+\enlargethispage*{1.5in} \vspace*{-.75in}
+
+\noindent {\bf Solution II}
+
+\begin{comment}
+We derive the equivalent identity
+\[
+\sum_{j=0}^n \frac{1}{\binom{n}{j}} = \frac{n+1}{2^n} \sum_{j=0}^n
+\frac{2^j}{j+1}.
+\]
+\end{comment}
+It is well known that $\displaystyle{\int_0^1 t^p
+(1-t)^q\,\mathrm{d}t = \frac{1}{(p+q+1) \binom{p+q}{p}}}$ for
+nonnegative integers $p$ and $q$. Taking $p=j$ and $q=n-j$, we
+have
+\begin{comment}
+\[
+\frac{1}{\binom{n}{j}}= (n+1) \int_0^1 t^j (1-t)^{n-j}.
+\]
+Now let $ a_n = \sum_{j=0}^n \frac{1}{\binom{n}{j}} $ so that
+\end{comment}
+\begin{align*}
+%a_n
+\sum_{j=0}^n \frac{1}{\binom{n}{j}}
+&= \sum_{j=0}^n (n+1) \int_0^1 t^j (1-t)^{n-j}\,\mathrm{d}t \\
+&= (n+1) \int_0^1 (1-t)^n \sum_{j=0}^n \left(\frac{t}{1-t}\right)^j\,\mathrm{d}t \\
+%&= (n+1) \int_0^1 (1-t)^n \frac{1 - {\left(\frac{t}{1-t}\right)^{n+1}}}{1-\frac{t}{1-t}}\,\mathrm{d}t \\
+&= (n+1) \int_0^1 \frac{(1-t)^{n+1} - t^{n+1}}{1-2t}\,\mathrm{d}t \\
+%&= \frac{n+1}{-2} \int_1^{-1} \frac{(1-\frac{1-u}{2})^{n+1} - \left(\frac{1-u}{2}\right)^{n+1}}{u}\,\mathrm{d}u \\
+&= \frac{n+1}{2^{n+2}} \int_{-1}^1 \frac{(1+u)^{n+1} - (1-u)^{n+1}}{u}\,\mathrm{d}u &\text{by the substitution $u=1-2t$}\\
+&= \frac{n+1}{2^{n+2}} \cdot 2\int_0^1 \frac{(1+u)^{n+1} - (1-u)^{n+1}}{u}\,\mathrm{d}u &\text{since the integrand is even}\\
+&= \frac{n+1}{2^{n+1}} \int_0^1 \frac{((1+u)^{n+1}-1) + (1-(1-u)^{n+1})}{u}\,\mathrm{d}u \\
+&= \frac{n+1}{2^{n+1}} \int_0^1 \sum_{j=0}^n \left((1+u)^j + (1-u)^j\right) \,\mathrm{d}u \\
+%&= \frac{n+1}{2^{n+1}} \sum_{j=0}^n \int_0^1 \left((1+u)^j + (1-u)^j\right) \,\mathrm{d}u \\
+&= \frac{n+1}{2^{n+1}} \sum_{j=0}^n \left[\frac{(1+u)^{j+1}}{j+1} - \frac{(1-u)^{j+1}}{j+1}\right]_0^1 \\
+&= \frac{n+1}{2^{n+1}} \sum_{j=0}^n \frac{2^{j+1}}{j+1} \\
+&= \frac{n+1}{2^n} \sum_{j=0}^n \frac{2^j}{j+1},
+\end{align*}
+%Now subtract 1 from each side to obtain the desired identity.
+which implies that
+\[ \sum_{j=1}^n \frac{1}{\binom{n}{j}} =
+\sum_{j=0}^n \frac{1}{\binom{n}{j}} - 1 = \frac{n+1}{2^n}
+\sum_{j=0}^n \frac{2^j}{j+1} - 1 = \frac{n+1}{2^n}
+\sum_{j=0}^{n-1} \frac{2^j}{j+1}.
+\]
+
+Note: Solution II is essentially the same as those found in
+B.~Sury, ``Sum of the Reciprocals of the Binomial Coefficients,''
+{\it Europ.~J.~Combinatorics} {\bf 14} (1993) and Tiberiu Trif,
+``Combinatorial Sums and Series Involving Inverses of Binomial
+Coefficients,'' {\it The Fibonacci Quarterly} {\bf 38} (2000).
+\end{document}

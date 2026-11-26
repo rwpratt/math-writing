@@ -1,0 +1,66 @@
+\documentclass[12pt]{article}
+\usepackage{amsmath,comment}
+\setlength{\parskip}{1ex}
+%\pagestyle{empty}
+
+\begin{document}
+
+\noindent Problem {\bf 11343} (February 2008)
+
+\medskip
+
+Show that when $n$ is a positive integer,
+\[
+\sum_{k \ge 0} \binom{n}{k} \binom{2k}{k} = \sum_{k \ge 0}
+\binom{n}{2k} \binom{2k}{k} 3^{n-2k}.
+\]
+
+\medskip
+
+\noindent {\it Solutions by Rob Pratt, Raleigh, NC.}
+
+\noindent {\bf Solution I}
+
+We give a combinatorial proof by counting, in two different ways,
+the number of tilings of a $2 \times n$ rectangle with red monominoes, blue monominoes, and green vertical dominoes, such that the red area and blue area are equal.
+
+For the left side, condition on the number $k$ of columns covered by monominoes.  First choose these $k$ columns in $\binom{n}{k}$ ways.  Then choose which $k$ of the resulting $2k$ unit squares are red in $\binom{2k}{k}$ ways (the other $k$ are blue).  Finally, cover the remaining $n-k$ columns with green dominoes in 1 way (since they are vertical).
+
+For the right side, condition on the number $k$ of entirely red columns.  Since the red area and blue area are equal, we must also have $k$ entirely blue columns.  Choose which $2k$ columns are entirely red or entirely blue in $\binom{n}{2k}$ ways.  Then choose which $k$ of these columns are entirely red in $\binom{2k}{k}$ ways (the other $k$ are entirely blue).  Finally, for each of the $n-2k$ remaining columns, we have 3 choices (red above blue, blue above red, or green vertical domino), yielding $3^{n-2k}$ ways to complete the tiling.
+
+\begin{comment}
+We give a combinatorial proof by counting, in two different ways,
+the number of words of length $n$ on $\{A,B,C,D,E\}$ with equal
+numbers of $A$'s and $B$'s.
+
+For the left side, apply Identity 161 in Benjamin and Quinn to replace $\binom{2k}{k}$ with $\sum_{j \ge 0}
+\binom{k}{2j} \binom{2j}{j} 2^{k-2j}$.  Next, condition on the number $k$ of non-$E$'s and the number $j$ of $A$'s.  First choose the $k$ positions for the non-$E$'s in $\binom{n}{k}$ ways.  Choose the $2j$ positions for $A$ or $B$ in $\binom{k}{2j}$ ways.  Then choose which $j$ of these $2j$ positions are $A$'s in $\binom{2j}{j}$ ways.  Finally, for each of the $k-2j$ remaining positions, we have 2 choices ($C$ or $D$), yielding $2^{k-2j}$ ways to complete the word.
+
+For the right side, condition on the number $k$ of $A$'s.  Choose the $2k$ positions for $A$ or $B$ in $\binom{n}{2k}$ ways.  Then choose which $k$ of these $2k$ positions are $A$'s in $\binom{2k}{k}$ ways.  Finally, for each of the $n-2k$ remaining positions, we have 3 choices ($C$, $D$, or $E$), yielding $3^{n-2k}$ ways to complete the word.
+\end{comment}
+
+\newpage
+\noindent {\bf Solution II}
+
+We prove the identity by showing that both sides have the same
+ordinary generating function (OGF), namely $1/\sqrt{1-6z+5z^2}$.
+The OGF of the left side is
+\begin{align*}
+&\quad \sum_{n=0}^\infty \sum_{k=0}^\infty \binom{n}{k} \binom{2k}{k} z^n
+= \sum_{k=0}^\infty \binom{2k}{k} \sum_{n=k}^\infty \binom{n}{k} z^n 
+= \sum_{k=0}^\infty \binom{2k}{k} \frac{z^k}{(1-z)^{k+1}} \\
+&= \frac{1}{1-z} \sum_{k=0}^\infty \binom{2k}{k} \left(\frac{z}{1-z}\right)^k 
+= \frac{1}{1-z} \frac{1}{\sqrt{1 - 4z/(1-z)}} 
+= \frac{1}{\sqrt{1-6z+5z^2}}.
+\end{align*}
+The OGF of the right side is
+\begin{align*}
+&\quad \sum_{n=0}^\infty \sum_{k=0}^\infty \binom{n}{2k} \binom{2k}{k} 3^{n-2k} z^n
+= \sum_{k=0}^\infty \binom{2k}{k} \frac{1}{3^{2k}} \sum_{n=2k}^\infty \binom{n}{2k} (3z)^n 
+= \sum_{k=0}^\infty \binom{2k}{k} \frac{1}{3^{2k}} \frac{(3z)^{2k}}{(1-3z)^{2k+1}} \\
+&= \frac{1}{1-3z} \sum_{k=0}^\infty \binom{2k}{k} \left[\left(\frac{z}{1-3z}\right)^2\right]^k
+= \frac{1}{1-3z} \frac{1}{\sqrt{1 - 4(z/(1-3z))^2}} 
+= \frac{1}{\sqrt{1-6z+5z^2}}.
+\end{align*}
+
+\end{document}

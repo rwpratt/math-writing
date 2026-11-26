@@ -1,0 +1,45 @@
+\documentclass[12pt]{article}
+\usepackage{amsmath,amssymb}
+\setlength{\parskip}{1ex}
+\pagestyle{empty}
+
+\begin{document}
+
+\noindent Problem {\bf 11464} (November 2009)
+
+\medskip
+
+Let $a(n)$ be the number of ways to place $n$ identical balls into a sequence of urns $U_1,U_2,\dots$ in such a way that $U_1$ receives at least one ball, and while any balls remain, each successive urn receives at least as many balls as in all the previous urns combined.  Let $b(n)$ denote the number of partitions of $n$ into powers of 2, with repeated powers allowed.  (Thus, $a(6)=6$ because the placements are 114, 123, 15, 24, 33, and 6, while $b(6)=6$ because the partitions are 111111, 11112, 1122, 114, 222, and 24.)  Prove that $a(n)=b(n)$ for all $n \in \mathbb{N}$.
+
+\medskip
+
+\noindent {\it Solution by Rob Pratt, Raleigh, NC.}
+
+\medskip
+
+We prove the identity by establishing a bijection between placements and partitions for each $n$.  Let $u_i$ be the number of balls in urn $U_i$, so $u_1 \ge 1$, $u_i \ge \sum_{j=1}^{i-1} u_j$, and $\sum_{i=1}^k u_i = n$, where $u_i = 0$ for $i > k$.  Given $(u_1,\dots,u_k)$, take $s_i = u_i - \sum_{j=1}^{i-1} u_j \ge 0$ for $i=1,\dots,k$.  Then
+\begin{align*}
+\sum_{i=1}^k 2^{k-i} s_i
+&= \sum_{i=1}^k 2^{k-i} \left(u_i - \sum_{j=1}^{i-1} u_j\right) 
+%\\&= \sum_{i=1}^k 2^{k-i} u_i - \sum_{i=1}^k 2^{k-i} \sum_{j=1}^{i-1} u_j \\
+= \sum_{i=1}^k 2^{k-i} u_i - \sum_{j=1}^k u_j \sum_{i=j+1}^k 2^{k-i} \\
+&= \sum_{i=1}^k 2^{k-i} u_i - \sum_{j=1}^k u_j (2^{k-j} - 1) 
+= \sum_{j=1}^k u_j = n,
+\end{align*}
+so we obtain a partition of $n$ into powers of 2.
+
+For the inverse mapping, given a nonnegative integer sequence $(v_0,\dots,v_{k-1})$ with $v_{k-1} \ge 1$ and $\sum_{i=0}^{k-1} 2^i v_i = n$, take $u_i = v_{k-i} + \sum_{j=1}^{i-1} u_j \ge \sum_{j=1}^{i-1} u_j$ for $i=1,\dots,k$.
+Then $u_1 = v_{k-1} \ge 1$ and inductively we find that
+$u_i = v_{k-i} + \sum_{m=1}^{i-1} 2^{i-m-1} v_{k-m}$.
+Hence
+\begin{align*}
+\sum_{i=1}^k u_i &= \sum_{i=1}^k \left(v_{k-i} + \sum_{m=1}^{i-1} 2^{i-m-1} v_{k-m}\right) 
+%&= \sum_{i=1}^k v_{k-i} + \sum_{i=1}^k \sum_{m=1}^{i-1} 2^{i-m-1} v_{k-m} \\
+= \sum_{i=1}^k v_{k-i} + \sum_{m=1}^k v_{k-m} \sum_{i=m+1}^k 2^{i-m-1} \\
+&= \sum_{i=1}^k v_{k-i} + \sum_{m=1}^k v_{k-m} (2^{k-m} - 1) 
+= \sum_{m=1}^k 2^{k-m} v_{k-m} 
+= \sum_{j=0}^{k-1} 2^j v_j = n,
+\end{align*}
+so we obtain a placement of $n$ balls.
+
+\end{document}

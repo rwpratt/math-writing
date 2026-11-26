@@ -1,0 +1,148 @@
+\documentclass[12pt]{article}
+\usepackage{amsmath,amssymb,verbatim}
+\setlength{\parskip}{1ex}
+\pagestyle{empty}
+
+\newcommand{\E}[1]{\mathrm{E}[#1]}
+\newcommand{\V}[1]{\mathrm{V}[#1]}
+\newcommand{\Prob}[1]{\mathrm{P}[#1]}
+
+\begin{document}
+
+\noindent Problem {\bf 11744} (December 2013)
+
+\medskip
+
+Flip a fair coin until the start of the $r$th run. (For instance, if $r=3$ then $TTTHHT$ is one possible outcome.) Let $Y$ be the number of runs consisting of one head.  Find the expected value and variance of $Y$.
+
+\medskip
+
+\noindent {\it Solution by Rob Pratt, Niskayuna, NY.}
+
+\medskip
+
+We assume that a terminating head does not contribute to $Y$, since it is unknown whether completing the run would have yielded more than one head.  For the $k$th (complete) run of heads, define indicator random variable
+\[
+Y_k=
+\begin{cases}
+1 & \text{if the run consists of one head},\\
+0 & \text{otherwise}.
+\end{cases}
+\]
+Then $\E{Y_k} = \E{Y_k^2} = \Prob{Y_k=1} = 1/2$ for each $k$, since a run that starts with heads consists of one head if and only if the next toss is tails.  And so $\V{Y_k} = \E{Y_k^2} - \E{Y_k}^2 = 1/4$.
+
+Let random variable $N$ be the number of complete runs of heads.
+\begin{comment}
+Then $N$ takes the following values:
+\begin{center}
+\begin{tabular}{ccc}
+\hline
+parity of $r$ & first toss & $N$ \\
+\hline
+even & heads & $r/2$ \\
+even & tails & $r/2-1$ \\
+odd & heads & $(r-1)/2$ \\
+odd & tails & $(r-1)/2$ \\
+\hline
+\end{tabular}
+\end{center}
+\end{comment}
+By conditioning on whether the first toss is heads or tails, if $r$ is even we obtain
+\[
+\E{N} = \E{N|H}\cdot\Prob{H}+\E{N|T}\cdot\Prob{T}
+= \frac{r}{2}\cdot\frac{1}{2} + \left(\frac{r}{2}-1\right)\cdot\frac{1}{2}
+= \frac{r-1}{2},
+\]
+and if $r$ is odd we obtain
+\[
+\E{N} %= \E{N|H}\cdot\Prob{H}+\E{N|T}\cdot\Prob{T}
+= \frac{r-1}{2}\cdot\frac{1}{2} + \frac{r-1}{2}\cdot\frac{1}{2}
+= \frac{r-1}{2}.
+\]
+\begin{comment}
+Similarly, if $r$ is even we obtain
+\[
+\E{N^2} %&= \E{N^2|H}\cdot\Prob{H}+\E{N^2|T}\cdot\Prob{T}
+= \left(\frac{r}{2}\right)^2\cdot\frac{1}{2} + \left(\frac{r}{2}-1\right)^2\cdot\frac{1}{2}
+= \frac{r^2-2r+2}{4},
+\]
+and if $r$ is odd we obtain
+\[
+\E{N^2} %&= \E{N^2|H}\cdot\Prob{H}+\E{N^2|T}\cdot\Prob{T}
+= \left(\frac{r-1}{2}\right)^2\cdot\frac{1}{2} + \left(\frac{r-1}{2}\right)^2\cdot\frac{1}{2}
+= \frac{(r-1)^2}{4}.
+\]
+\end{comment}
+Similarly,
+\[
+\E{N^2} = 
+\begin{cases}
+\left(\frac{r}{2}\right)^2\cdot\frac{1}{2} + \left(\frac{r}{2}-1\right)^2\cdot\frac{1}{2}
+= \frac{r^2-2r+2}{4} & \text{if $r$ is even},\\
+\left(\frac{r-1}{2}\right)^2\cdot\frac{1}{2} + \left(\frac{r-1}{2}\right)^2\cdot\frac{1}{2}
+= \frac{(r-1)^2}{4} & \text{if $r$ is odd}.
+\end{cases}
+\]
+Therefore,
+\[
+\V{N} = \E{N^2} - \E{N}^2 = 
+%[\text{$r$ is even}]\left(\frac{r^2-2r+2}{4} - \left(\frac{r-1}{2}\right)^2\right) = \frac{[\text{$r$ is even}]}{4}.
+\begin{cases}
+1/4 & \text{if $r$ is even},\\
+0 & \text{if $r$ is odd}.
+\end{cases}
+\]
+Now $Y = \sum_{k=1}^N Y_k$ with iid $Y_k$, so
+%\[\E{Y} = \sum_{k=1}^N \E{Y_k} = \E{N}\E{Y_1} = \frac{r-1}{2}\cdot\frac{1}{2} = \frac{r-1}{4}\]
+$\E{Y} = \E{N}\E{Y_1} = (r-1)/4$
+and
+\[
+\V{Y} = \E{N}\V{Y_1} + \V{N}\E{Y_1}^2 = 
+%\frac{r-1}{2}\cdot\frac{1}{4} + \frac{[\text{$r$ is even}]}{4}\left(\frac{1}{2}\right)^2 \\ &=
+\frac{r-1}{8} + \frac{[\text{$r$ is even}]}{16}.
+\]
+
+\end{document}
+
+Write $Y=Y_r$ and define random variables $Y_{r,0}$, $Y_{r,1}$, and $Y_{r,2}$ to be the number of runs consisting of one head,
+given $0$, $1$, or $\ge 2$ heads in the current run, respectively.
+By conditioning on whether the first toss is heads or tails, we obtain
+\begin{align}
+\E{Y_{r,0}} &= \E{Y_{r,0} | H} \cdot \Prob{H} + \E{Y_{r,0} | T} \cdot \Prob{T} \nonumber \\
+            &= \E{Y_{r-1,1}} / 2        + \E{Y_{r,0}} / 2, \label {ey0} \\
+\E{Y_{r,1}} &= \E{Y_{r,1} | H} \cdot \Prob{H} + \E{Y_{r,1} | T} \cdot \Prob{T} \nonumber \\
+            &= \E{Y_{r,2}} / 2            + \E{1 + Y_{r-1,0}} / 2 \nonumber \\
+            &= 1/2 + \E{Y_{r,2}} / 2      + \E{Y_{r-1,0}} / 2, \label{ey1} \\
+\E{Y_{r,2}} &= \E{Y_{r,2} | H} \cdot \Prob{H} + \E{Y_{r,2} | T} \cdot \Prob{T} \nonumber \\
+            &= \E{Y_{r,2}} / 2            + \E{Y_{r-1,0}} / 2 \label{ey2}.
+\end{align}
+Now \eqref{ey0} implies that 
+\begin{equation}\label{e4}
+\E{Y_{r,0}}=\E{Y_{r-1,1}}.
+\end{equation}
+Also, \eqref{ey2} implies that $\E{Y_{r,2}} = \E{Y_{r-1,0}}$.  Substituting this into $\eqref{ey1}$ yields
+\begin{equation}\label{e5}
+\E{Y_{r,1}} = 1/2 + \E{Y_{r-1,0}}.
+\end{equation}
+Since $\E{Y_r} = \E{Y_{r,0}}/2 + \E{Y_{r,1}}/2$, we see from \eqref{e4} and \eqref{e5} that
+$\E{Y_r} = 1/4 + \E{Y_{r-1}}$, and so the initial condition $\E{Y_1} = 0$ yields $\E{Y_r} = (r-1)/4$.
+
+Similarly, by conditioning on the first toss, we obtain
+\begin{align}
+\E{Y^2_{r,0}} &= \E{Y^2_{r-1,1}} / 2        + \E{Y^2_{r,0}} / 2, \label {ey02} \\
+\E{Y^2_{r,1}} &= \E{Y^2_{r,2}} / 2            + \E{(1 + Y_{r-1,0})^2} / 2 \nonumber \\
+              &= 1/2 + \E{Y^2_{r,2}} / 2 + \E{Y_{r-1,0}} + \E{Y^2_{r-1,0}} / 2, \label{ey12} \\
+\E{Y^2_{r,2}} &= \E{Y^2_{r,2}} / 2            + \E{Y^2_{r-1,0}} / 2 \label{ey22}.
+\end{align}
+Now \eqref{ey02} implies that
+\begin{equation}\label{e6}
+\E{Y^2_{r,0}}=\E{Y^2_{r-1,1}}.
+\end{equation}
+Also, \eqref{ey22} implies that $\E{Y^2_{r,2}} = \E{Y^2_{r-1,0}}$.  Substituting this into $\eqref{ey12}$ yields
+\begin{equation}\label{e7}
+\E{Y^2_{r,1}} = 1/2 + \E{Y_{r-1,0}} + \E{Y^2_{r-1,0}}.
+\end{equation}
+Since $\E{Y^2_r} = \E{Y^2_{r,0}}/2 + \E{Y^2_{r,1}}/2$, we see from \eqref{e6} and \eqref{e7} that
+$\E{Y^2_r} = 1/4 + \E{Y^2_{r-1}}$, and so the initial condition $\E{Y^2_1} = 0$ yields $\E{Y^2_r} = (r-1)/4$.
+
+\end{document}

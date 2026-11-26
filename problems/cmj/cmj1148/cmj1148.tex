@@ -1,0 +1,22 @@
+\documentclass[12pt]{article}
+\usepackage{amsmath,verbatim,amssymb}
+%\setlength{\parskip}{1ex}
+\pagestyle{empty}
+
+\begin{document}
+
+\noindent Problem {\bf 1148} (March 2019)
+
+\medskip
+
+For $n \in \mathbb{N}$, consider in $\mathbb{R}^3$ the regular tetrahedron with vertices $O(0,0,0)$, $A(4n,n,n)$, $B(n,4n,n)$ and $C(n,n,4n)$.  Find (with proof) the number $N$ of points $(x,y,z)$, ($x, y, z \in \mathbb{Z}$) inside or on the boundary of the tetrahedron $OABC$.
+
+\medskip
+
+\noindent {\it Solution by Rob Pratt, Apex, NC.}
+
+\medskip
+
+Note that $OABC$ is the $n$-fold dilation of the $3$-dimensional polytope with vertices $(0,0,0)$, $(4,1,1)$, $(1,4,1)$, and $(1,1,4)$.  The number of lattice points of the $n$-fold dilation of a $d$-dimensional integer polytope $\mathcal{P}$ is known to be a degree-$d$ polynomial in $n$ called the \emph{Ehrhart polynomial} of $\mathcal{P}$.  When $d=3$, the polynomial is determined by four values of $n$.  By inspection, the counts are 1, 21, 104, and 304 for $n=0$, 1, 2, and 3, respectively, yielding $N = (6n+1)(3n^2+n+2)/2$.
+
+\end{document}

@@ -1,0 +1,34 @@
+\documentclass[12pt]{article}
+\usepackage{amsmath}
+\setlength{\parskip}{1ex}
+\pagestyle{empty}
+
+\begin{document}
+
+\noindent Purdue Problem of the Week\\
+\noindent Problem No.~11 (Fall 2005 Series)
+
+\medskip
+
+Evaluate
+\[
+\sum_{n=0}^\infty \frac{n}{n^4+n^2+1}.
+\]
+
+\medskip
+
+\noindent {\it Solution by Rob Pratt, Raleigh, NC.}
+
+\medskip
+
+\begin{align*}
+\sum_{n=0}^\infty \frac{n}{n^4+n^2+1}
+&= \sum_{n=1}^\infty \left(\frac{1/2}{n^2-n+1} - \frac{1/2}{n^2+n+1}\right) \\
+&= \frac{1}{2} \sum_{n=0}^\infty \frac{1}{(n+1)^2-(n+1)+1} -
+\frac{1}{2} \sum_{n=1}^\infty \frac{1}{n^2+n+1} \\
+&= \frac{1}{2} \sum_{n=0}^\infty \frac{1}{n^2+n+1} - \frac{1}{2}
+\sum_{n=1}^\infty \frac{1}{n^2+n+1} \\
+&= \frac{1}{2} \cdot \frac{1}{0^2+0+1} = \frac{1}{2}.
+\end{align*}
+
+\end{document}

@@ -1,0 +1,60 @@
+\documentclass[12pt]{article}
+\usepackage{amsmath,amssymb}
+\setlength{\parskip}{1ex}
+%\pagestyle{empty}
+
+\renewcommand\labelenumi{(\roman{enumi})}
+\newcommand{\Fix}{\text{Fix}}
+
+\begin{document}
+
+\noindent Problem {\bf 2080} (October 2019)
+
+\medskip
+
+\noindent
+For $n\ge 3$, let $W_n$ be the wheel graph consisting of an $n$-cycle all whose vertices are joined to an additional distinct vertex.
+\begin{enumerate}
+\item How many colorings of the $2n$ edges of $W_n$ using $k\ge 2$ colors result in no monochromatic triangles?
+\item Regard two colorings of $W_n$ as equivalent if there is a graph automorphism of $W_n$ that maps the first coloring to the second.  If $k\ge 2$ and $p>3$ is prime, count all non-equivalent colorings of $W_p$ using $k$ colors.
+\end{enumerate}
+
+\medskip
+
+\noindent {\it Solution by Rob Pratt, Apex, NC.}
+
+\medskip
+
+\noindent
+\begin{enumerate}
+\item We apply the principle of inclusion and exclusion (PIE).  For $n=3$, there are six edges and four triangles.  Ignoring monochromaticity, there are $k^6$ edge colorings.  For each monochromatic triangle, there are $k$ ways to color the triangle and $k^{6-3}$ ways to color the remaining edges.  For each pair of monochromatic triangles (which must share an edge), there are $k$ ways to color the triangles and $k$ ways to color the remaining edge.  For three (equivalently, four) monochromatic triangles, there are $k$ ways to color the triangles and no remaining edges.  So PIE yields
+$$k^6-\binom{4}{1}k\cdot k^{6-3}+\binom{4}{2}k\cdot k-\binom{4}{3}k+\binom{4}{4}k=k^6-4k^4+6k^2-3k$$
+edge colorings with no monochromatic triangles.
+
+For $n>3$, there are $n$ triangles. For $t<n$ monochromatic triangles with $s$ shared edges, there are $k^{t-s}$ ways to color the triangles and $k^{2n-3t+s}$ ways to color the remaining edges.  If all $n$ triangles are monochromatic, there are $k$ colorings.  Now PIE yields
+\begin{align*}
+&\sum_{t=0}^{n-1} (-1)^t \binom{n}{t} k^{t-s}\cdot k^{2n-3t+s} + (-1)^n k\\
+&=\sum_{t=0}^n (-1)^t \binom{n}{t} (k^2)^{n-t} - (-1)^n \binom{n}{n} (k^2)^{n-n} + (-1)^n k\\
+&=(k^2-1)^n + (-1)^n (k-1).
+\end{align*}
+\item We apply the Cauchy-Frobenius-Burnside Theorem, which states that
+the number of equivalence classes of a finite set $X$ under the
+action of a finite group $G$ is
+\[\frac{1}{\left|G\right|} \sum_{g \in G} \left|\Fix(g)\right|,\]
+where $\Fix(g) = \left\{x \in X: g \cdot x = x\right\}$ is the set
+of fixed points of $g \in G$.
+
+The automorphism group of the wheel graph $W_p$
+%consists of the identity, $p-1$ nontrivial rotations, and $p$ reflections.
+is the dihedral group of order $2p$.
+The identity element fixes all $k^{2p}$ edge colorings.
+Because $p>3$ is prime, each nontrivial rotation fixes only the colorings for which both the $p$ spokes and the edges of the outer $p$-cycle are monochromatic, yielding $k^2$ colorings.
+Each reflection fixes only the colorings for which the $(2p-2)/2=p-1$ edge pairs across the reflection are monochromatic, and the two self-reflective edges can take any color.
+Hence the number of non-equivalent colorings is
+\[
+\frac{1}{2p} \left(k^{2p} + (p-1)k^2 + p\cdot k^2 \cdot k^{p-1} \right)=
+\frac{k^{2p} + (p-1)k^2 + p\cdot k^{p+1}}{2p} .
+\]
+\end{enumerate}
+
+\end{document}

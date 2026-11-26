@@ -1,0 +1,40 @@
+\documentclass[12pt]{article}
+\usepackage{amsmath}
+\setlength{\parskip}{1ex}
+\pagestyle{empty}
+
+\begin{document}
+
+\noindent Purdue Problem of the Week\\
+\noindent Problem No.~1 (Fall 2005 Series)
+
+\medskip
+
+Evaluate the product
+\[\prod_{n=2}^\infty \frac{n^3-1}{n^3+1}.\]
+
+\medskip
+
+\noindent {\it Solution by Rob Pratt, Raleigh, NC.}
+
+\medskip
+
+We show by induction that, for $N \ge 2$,
+\[\prod_{n=2}^N \frac{n^3-1}{n^3+1} = \frac{2(N^2+N+1)}{3N(N+1)},\]
+which implies that
+\[\prod_{n=2}^\infty \frac{n^3-1}{n^3+1}
+= \lim_{N \to \infty} \prod_{n=2}^N \frac{n^3-1}{n^3+1} = \lim_{N
+\to \infty} \frac{2(N^2+N+1)}{3N(N+1)} = \frac{2}{3}.\]
+
+The basis step $N = 2$ is clear.  Now
+\begin{align*}
+\prod_{n=2}^{N+1} \frac{n^3-1}{n^3+1}
+&= \frac{(N+1)^3-1}{(N+1)^3+1} \cdot \prod_{n=2}^N \frac{n^3-1}{n^3+1} \\
+&= \frac{N^3+3N^2+3N}{N^3+3N^2+3N+2} \cdot \frac{2(N^2+N+1)}{3N(N+1)} \\
+&= \frac{N(N^2+3N+3)}{(N+2)(N^2+N+1)} \cdot \frac{2(N^2+N+1)}{3N(N+1)} \\
+&= \frac{2(N^2+3N+3)}{3(N+2)(N+1)} \\
+&= \frac{2((N+1)^2+(N+1)+1)}{3(N+1)((N+1)+1)},
+\end{align*}
+establishing the induction.
+
+\end{document}

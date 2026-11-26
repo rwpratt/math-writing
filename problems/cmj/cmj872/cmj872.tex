@@ -1,0 +1,43 @@
+\documentclass[12pt]{article}
+\usepackage{amsmath}
+\setlength{\parskip}{1ex}
+\pagestyle{empty}
+
+\begin{document}
+
+\noindent Problem {\bf 872} (March 2008)
+
+\medskip
+
+\noindent Prove that, for every positive integer $n$,
+\[
+\left(\sum_{k=0}^n \frac{2(-1)^k}{(n-k)! (n+k)!}\right)^{1/n} \ge
+\frac{6}{(n+1)(2n+1)}.
+\]
+
+\medskip
+
+\noindent {\it Solution by Rob Pratt, Raleigh, NC.}
+
+\medskip
+
+\noindent First note the well-known identities
+\begin{align}
+\sum_{k=1}^n k^2 &= \frac{n(n+1)(2n+1)}{6},\\
+\sum_{j=0}^n (-1)^j \binom{m}{j} &= (-1)^n \binom{m-1}{n}.
+\end{align}
+By (1) and the AM-GM Inequality, we have
+\begin{equation}
+\frac{(n+1)(2n+1)}{6} = \frac{1}{n} \sum_{k=1}^n k^2 \ge
+\left(\prod_{k=1}^n k^2\right)^{1/n} = \left(n!^2\right)^{1/n}.
+\end{equation}
+ Now
+\begin{align*}
+\left(\sum_{k=0}^n \frac{2(-1)^k}{(n-k)! (n+k)!}\right)^{1/n}
+&= \left(\sum_{j=0}^n \frac{2(-1)^{n-j}}{j! (2n-j)!}\right)^{1/n} &&\text{by taking $j=n-k$}\\
+&= \left(\frac{2(-1)^n}{(2n)!} \sum_{j=0}^n (-1)^j \binom{2n}{j}\right)^{1/n} \\
+&= \left(\frac{2(-1)^n}{(2n)!} (-1)^n \binom{2n-1}{n}\right)^{1/n} &&\text{by (2) with $m = 2n$} \\
+&= \left(\frac{1}{n!^2}\right)^{1/n} \\
+&\ge \frac{6}{(n+1)(2n+1)} &&\text{by (3)}.
+\end{align*}
+\end{document}

@@ -1,0 +1,56 @@
+\documentclass[12pt]{article}
+\usepackage{amsmath}
+\setlength{\parskip}{1ex}
+\pagestyle{empty}
+
+\begin{document}
+
+\noindent Problem {\bf 11890} (February 2016)
+
+\medskip
+
+Find all $x$ in $(1,\infty)$ such that
+\[
+\left(\frac{1}{x}+\frac{x-1}{x+1}\right)
++
+\frac{1}{3}\left(\frac{1}{x^3}+\left(\frac{x-1}{x+1}\right)^3\right)
++ \dots
+= \frac{1}{2} \int_0^x \frac{\mathrm{d}t}{\sqrt{1+t^2}}.
+\]
+
+\medskip
+
+\noindent {\it Solution by Rob Pratt, Washington, DC.}
+
+\medskip
+
+The left-hand side is
+\begin{align*}
+&\sum_{n=0}^\infty \frac{1}{2n+1} \left(\frac{1}{x^{2n+1}}+\left(\frac{x-1}{x+1}\right)^{2n+1}\right) \\
+&= \tanh^{-1} \frac{1}{x} + \tanh^{-1} \frac{x-1}{x+1} \\
+&= \frac{1}{2} \ln \frac{1+1/x}{1-1/x} + \frac{1}{2} \ln \frac{1+(x-1)/(x+1)}{1-(x-1)/(x+1)} \\
+&= \frac{1}{2} \ln \frac{x+1}{x-1} + \frac{1}{2} \ln x.
+\end{align*}
+The right-hand side is
+\[
+\frac{1}{2} \sinh^{-1} x = \frac{1}{2} \ln (x+\sqrt{1+x^2}).
+\]
+We want to solve
+\[
+\frac{1}{2} \ln \frac{x+1}{x-1} + \frac{1}{2} \ln x = \frac{1}{2} \ln (x+\sqrt{1+x^2}).
+\]
+Multiply by two and exponentiate both sides to obtain
+\[
+\frac{x+1}{x-1} x = x+\sqrt{1+x^2}.
+\]
+Subtracting $x$ and then squaring yields
+\[
+\frac{4x^2}{(x-1)^2} = 1+x^2.
+\]
+Clearing the denominator and collecting like terms, we have
+\[
+0 = x^4-2x^3-2x^2-2x+1 = (x^2-(1+\sqrt 5)x+1)(x^2-(1-\sqrt 5)x+1),
+\]
+from which we see that the only solution in $(1,\infty)$ is $(1+\sqrt 5+\sqrt{2+2 \sqrt 5})/2$.
+
+\end{document}

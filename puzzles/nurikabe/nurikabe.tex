@@ -1,0 +1,477 @@
+\documentclass[leqno]{article}
+\usepackage{verbatim,cwpuzzle,amsmath}
+
+\newcommand{\N}{\text{N}}
+\newcommand{\A}{\text{A}}
+\newcommand{\R}{\text{R}}
+\newcommand{\WR}{\text{WR}}
+\newcommand{\POSS}[1]{\text{P}_{#1}}
+\newcommand{\size}[1]{n_{#1}}
+\newcommand{\CLUES}{\text{C}}
+
+\begin{document}
+
+\title{A Mixed Integer Linear Programming Formulation for Solving \emph{Nurikabe} Puzzles}
+\author{Robert Pratt\\SAS Institute\\Rob.Pratt@sas.com
+\and
+Mark Hartmann}
+\date{\today}
+\maketitle
+
+\begin{abstract}
+We give a mixed integer linear programming formulation for solving
+\emph{Nurikabe}, a grid-coloring logic puzzle.
+\end{abstract}
+
+\section{Problem Description}
+
+\emph{Nurikabe} (also called \emph{Islands in the Stream}) is a
+logic puzzle defined on a rectangular grid containing some numbered
+cells. The goal is to color each cell black or white while
+satisfying the following rules.
+\begin{enumerate}
+\item Each numbered cell must be colored white.
+\item Each numbered cell must be part of exactly one rookwise-connected white region
+containing exactly that number of white cells.
+\item The set of all black cells must be rookwise-connected.
+\item The black region must not contain a $2 \times 2$ block of black cells.
+\end{enumerate}
+More information including history, solution methods, and web links
+can be found at {\tt http://en.wikipedia.org/wiki/Nurikabe}.
+
+\section{Example}
+
+The example puzzle and solution given in Figures \ref{example
+puzzle} and \ref{example solution} are taken from the wikipedia web
+page referenced above.
+
+\PuzzleSolution
+
+\begin{figure}\caption{Example puzzle}\label{example puzzle}
+\begin{Puzzle}{9}{10}
+|2 |\ |\ |\ |\ |\ |\ |\ |\ |2 |.
+
+|\ |\ |\ |\ |\ |\ |2 |\ |\ |\ |.
+
+|\ |2 |\ |\ |7 |\ |\ |\ |\ |\ |.
+
+|\ |\ |\ |\ |\ |\ |\ |\ |\ |\ |.
+
+|\ |\ |\ |\ |\ |\ |3 |\ |3 |\ |.
+
+|\ |\ |2 |\ |\ |\ |\ |3 |\ |\ |.
+
+|2 |\ |\ |4 |\ |\ |\ |\ |\ |\ |.
+
+|\ |\ |\ |\ |\ |\ |\ |\ |\ |\ |.
+
+|\ |1 |\ |\ |\ |\ |2 |\ |4 |\ |.
+\end{Puzzle}
+\end{figure}
+
+\begin{figure}\caption{Example solution}\label{example solution}
+\begin{Puzzle}{9}{10}
+|2 |\ |* |\ |\ |\ |* |* |\ |2 |.
+
+|* |* |* |\ |\ |* |2 |* |* |* |.
+
+|* |2 |* |\ |7 |* |\ |* |\ |* |.
+
+|* |\ |* |* |* |* |* |* |\ |* |.
+
+|* |* |\ |* |\ |\ |3 |* |3 |* |.
+
+|\ |* |2 |* |* |* |* |3 |* |* |.
+
+|2 |* |* |4 |\ |* |\ |\ |* |\ |.
+
+|* |* |\ |\ |* |* |* |* |* |\ |.
+
+|* |1 |* |* |* |\ |2 |* |4 |\ |.
+\end{Puzzle}
+\end{figure}
+
+\section{Mixed Integer Linear Programming Formulation}
+
+Define node set $\N = \{1, \dots, m\} \times \{1, \dots, n\}$, arc
+set $\A = \{(i,j) \in \N, (k,\ell) \in \N: |i - k| + |j - \ell| =
+1\}$, and set of white regions $\text{WR} = \{1,\dots,w\}$, where
+$w$ is the number of clues (numbered cells) in the puzzle.  Define
+the set of regions $\R = \text{WR}\ \cup \{0\}$, with region 0
+corresponding to black cells. For each $r \in \WR$, let $(i_r,j_r)$
+denote the $(i,j)$ coordinates of the clue for region $r$.  For each
+$r \in \text{R}$, let $\size{r}$ denote the number of cells in
+region $r$. For $r > 0$, the value of $\size{r}$ is given in the
+puzzle, and $\size{0} = m \cdot n - \sum_{r \in \WR} \size{r}$.
+Table \ref{example input data} displays the input data for the
+example puzzle.  Each puzzle instance can be solved using the
+following mixed integer linear programming formulation, where the
+interpretation is that $x_{ijr} = 1$ if cell $(i,j)$ is assigned to
+region $r$, and $x_{ijr} = 0$ otherwise.
+
+\begin{table}\caption{Input data for example puzzle}\label{example input
+data}
+\begin{center}
+\begin{tabular}{cccc}
+$r$ & $i_r$ & $j_r$ & $\size{r}$ \\ \hline
+1 & 1 &  1 & 2 \\
+2 & 1 & 10 & 2 \\
+3 & 2 &  7 & 2 \\
+4 & 3 &  2 & 2 \\
+5 & 3 &  5 & 7 \\
+6 & 5 &  7 & 3 \\
+7 & 5 &  9 & 3 \\
+8 & 6 &  3 & 2 \\
+9 & 6 &  8 & 3 \\
+10 & 7 &  1 & 2 \\
+11 & 7 &  4 & 4 \\
+12 & 9 &  2 & 1 \\
+13 & 9 &  7 & 2 \\
+14 & 9 &  9 & 4
+\end{tabular}
+\end{center}
+\end{table}
+
+\begin{equation}\label{objective} \text{maximize} \quad \sum\limits_{(i,j) \in \N} (i + j) b_{ij}
+\quad \text{subject to}
+\end{equation}
+\begin{align}
+\sum\limits_{r \in \R} x_{ijr} &= 1
+&&(i,j) \in \N \label{assign} \\
+x_{i_r j_r r} &= 1
+&&r \in \WR \label{rule1} \\
+\sum\limits_{(i,j) \in \N} x_{ijr} &= n_r &&r \in \R \label{rule2b}
+\\
+x_{ijr_1} + x_{k\ell r_2} &\le 1 &&(i,j,k,\ell) \in \A,\ 1 \le r_1 <
+r_2 \le w \label{rule2a}
+\\
+\sum\limits_{(i,j) \in N} b_{ij} &= 1 \label{assign_blacksink}\\
+b_{ij} &\le x_{ij0} &&(i,j) \in N \label{link_blacksink}\\
+\sum_{(i,j,k,\ell) \in \A} f_{ijk \ell r} - \sum_{(k,\ell,i,j) \in
+\A} f_{k \ell ijr} &= x_{ijr} &&(i,j) \in \N \setminus \CLUES,\ r
+\in \WR
+\label{balance_WR} \\
+\sum_{(i,j,k,\ell) \in \A} f_{ijk \ell 0} - \sum_{(k,\ell,i,j) \in
+\A} f_{k \ell ij0} &= x_{ij0} - \size{0} b_{ij} &&(i,j) \in \N
+\setminus \CLUES
+\label{balance_0} \\
+f_{ijk \ell r} &\le (\size{r}-1) x_{ijr}     &&(i,j,k,\ell) \in A,\ r \in R \label{link1}\\
+f_{ijk \ell r} &\le (\size{r}-1) x_{k\ell r} &&(i,j,k,\ell) \in A,\ r \in R \label{link2}\\
+\begin{aligned}x_{ij0} &+ x_{i,j+1,0}\\ + x_{i+1,j,0} &+ x_{i+1,j+1,0}\end{aligned} &\le 3 && 1 \le i \le m-1,\ 1 \le j \le n-1 \label{rule4}\\
+x_{ijr} &\in \{0,1\} &&(i,j)
+\in \N,\ r \in \R
+\label{x_binary} \\
+b_{ij} &\in \{0,1\} &&(i,j) \in \N \label{b_binary}\\
+f_{ijk \ell r} &\ge 0 &&(i,j,k,\ell) \in \A,\ r \in \R
+\label{f_nonnegative}.
+\end{align}
+
+Constraints \eqref{assign} force each cell $(i,j)$ to be assigned to
+exactly one region. Constraints \eqref{rule1} enforce Rule 1.
+Constraints \eqref{rule2b} force each region $r$ to have exactly
+$n_r$ cells, as required by Rule 2.  Constraints \eqref{rule2a}
+prevent adjacent cells from being assigned to two different white
+regions.
+
+We enforce rookwise-connectedness of regions by sending one unit of
+flow from each cell in a region to that region's sink. For each
+white region $r \in \WR$, we can take the sink to be $(i_r,j_r)$.
+For the black region, the sink must be a black cell, but which one
+is determined by the solver.  The binary variable $b_{ij}$ is
+interpreted as 1 if cell $(i,j)$ is the black sink, and 0 otherwise.
+Constraint \eqref{assign_blacksink} forces exactly one cell to be
+the black sink, and constraints \eqref{link_blacksink} force the
+black sink to be a black cell.
+
+The nonnegative variable $f_{ijk \ell r}$ is the flow across arc
+$(i,j,k,\ell)$ for region $r$, and constraints \eqref{balance_WR}
+enforce flow balance for the white regions, where $\CLUES = \cup_{r
+\in \WR} \{(i_r,j_r)\}$ is the set of clues. Similarly, constraints
+\eqref{balance_0} enforce flow balance for the black region.  Note
+that the right hand side is 1 for each black cell that is not the
+black sink, and $-(\size{0}-1)$ for the black sink, and these are
+the correct supplies and demands for the black cells. Constraints
+\eqref{link1} and \eqref{link2} force the flow for region $r$ to
+remain in region $r$: if $x_{ijr} = 0$ or $x_{k\ell r} = 0$ then
+$f_{ijk\ell r} = 0$.
+
+Constraints \eqref{rule4} enforce Rule 4.  The dummy objective
+\eqref{objective} guides the black sink toward the lower right
+corner, but since the problem is one of feasibility any objective
+function can be used.
+
+Since $|\N| = m n$, $|\A| = 2 m n - (m + n)$, and $|\R| = w+1$, this
+formulation has $O(m n w)$ binary variables, $O(m n w)$ continuous
+variables, and $O(m n w^2)$ constraints.
+
+\begin{comment}
+%macro solve(num_rows, num_cols);
+proc optmodel printlevel=0 presolver=none;
+   num num_rows = &num_rows;
+   num num_cols = &num_cols;
+   set ROWS = 1..num_rows;
+   set COLS = 1..num_cols;
+   set REGIONS;
+   set WHITEREGIONS;
+   num ci   {REGIONS}; /* i coordinate of clue for region */
+   num cj   {REGIONS}; /* j coordinate of clue for region */
+   num size {REGIONS}; /* number of squares in region */
+   read data indata into REGIONS=[_N_] ci cj size;
+   WHITEREGIONS = REGIONS;
+   REGIONS = REGIONS union {0}; /* region 0 corresponds to black squares */
+   size[0] = num_rows * num_cols - sum {r in WHITEREGIONS} size[r];
+   print ci cj size;
+   set NODES = ROWS cross COLS;
+   set ARCS = {<i1,j1> in NODES, <i2,j2> in NODES: abs(i1 - i2) + abs(j1 - j2) = 1};
+
+   /* x[i,j,r] = 1 if square (i,j) is assigned to region r */
+   var x {NODES, REGIONS} binary;
+
+   for {<i,j> in NODES, r in REGIONS} x[i,j,r].direction = 1;
+
+   /* exactly one region per square */
+   con assign {<i,j> in NODES}:
+      sum {r in REGIONS} x[i,j,r] = 1;
+
+   /* rule 1 */
+   num problem {NODES} init .;
+   for {r in WHITEREGIONS} do;
+      problem[ci[r],cj[r]] = size[r];
+      fix x[ci[r],cj[r],r] = 1;
+   end;
+
+   /* cannot assign <i,j> to region r if it is too far from <ci[r],cj[r]> */
+   set POSSIBLE{r in WHITEREGIONS} =
+     {<i,j> in NODES: abs(i-ci[r]) + abs(j-cj[r]) < size[r]};
+
+   for {r in WHITEREGIONS}
+     for {<i,j> in NODES diff POSSIBLE[r]}
+       fix x[i,j,r] = 0;
+
+   /* cannot assign <i,j> and <k,l> to region r if it requires more */
+   /* than size[r] white squares to connect them to <ci[r],cj[r]> */
+   con help {r in WHITEREGIONS, <i,j> in POSSIBLE[r], <k,l> in POSSIBLE[r]:
+     max(i,k,ci[r])-min(i,k,ci[r])+max(j,l,cj[r])-min(j,l,cj[r]) >= size[r]}:
+       x[i,j,r]+x[k,l,r] <= 1;
+
+   print problem;
+
+   /* cannot assign adjacent squares to different white regions */
+   con rule2a {<i1,j1,i2,j2> in ARCS, r1 in WHITEREGIONS, r2 in WHITEREGIONS: r1 < r2}:
+      x[i1,j1,r1] + x[i2,j2,r2] <= 1;
+
+   con rule2b {r in REGIONS}:
+      sum {<i,j> in NODES} x[i,j,r] = size[r];
+
+   /* rule 3 */
+   /* connectedness of regions achieved by sending one unit of flow from each square in a region to each region's sink */
+   /* for each white region, take the sink to be the square containing the clue */
+   /* for the black region, the sink must be a black square but which one is determined by the solver */
+   /* blacksink[i,j] = 1 if square (i,j) is the black sink */
+   var blacksink {NODES} binary;
+
+   for {<i,j> in NODES} blacksink[i,j].priority = 1;
+
+   /* if no square that MUST be black is found, find the most restrictive location */
+   file print;
+
+   num sq, a{1..4}, b{1..2};
+   num n, di, dj, mi, mj, mr, ms init num_rows+num_cols;
+
+   ms = num_rows+num_cols;
+   for {r in WHITEREGIONS, s in WHITEREGIONS: r < s}
+     if abs(ci[s]-ci[r]) + abs(cj[s]-cj[r]) - 1 < ms then
+        ms = abs(ci[s]-ci[r]) + abs(cj[s]-cj[r]) - 1;
+   mi = num_rows;
+   mj = num_cols;
+   for {r in WHITEREGIONS} do;
+     di = min(ci[r]-1,num_rows-ci[r]);
+     dj = min(cj[r]-1,num_cols-cj[r]);
+     for {s in WHITEREGIONS: s ne r}
+       if abs(ci[s]-ci[r]) + abs(cj[s]-cj[r]) - 1 = ms then
+         if ( ( min(di,dj) < min(mi,mj) ) or ( ( min(di,dj) = min(mi,mj) ) and
+            ( di+dj < mi+mj ) ) ) then do;
+               mi = di;
+               mj = dj;
+               mr = r;
+             end;
+   end;
+
+   for {r in WHITEREGIONS} do;
+     /* there must be a black square closer than the nearest numbered square */
+     /* compute the farthest a black square could be from <ci[r],cj[r]> */
+     n = ceil((sqrt(2*size[r]-1)-1)/2);
+     di = min(ci[r]-1,num_rows-ci[r]);
+     dj = min(cj[r]-1,num_cols-cj[r]);
+
+     if n <= ms then do;
+       a[1] = ci[r] - 1;
+       a[2] = num_rows - ci[r];
+       a[3] = cj[r] - 1;
+       a[4] = num_cols - cj[r];
+       b[1] = a[3];
+       b[2] = a[4];
+       sq = 2*(n+1)*n+1;
+       for {j in 1..4}
+         if n > a[j] then sq = sq - (n-a[j])**2;
+       for {i in 1..2, j in 1..2}
+         if n > b[i]+a[j]+1 then sq = sq + (n-b[i]-a[j]-1)*(n-b[i]-a[j])/2;
+       do while (sq <= size[r]);
+         n = n + 1;
+         sq = 2*(n+1)*n+1;
+         for {j in 1..4}
+           if n > a[j] then sq = sq - (n-a[j])**2;
+         for {i in 1..2, j in 1..2}
+           if n > b[i]+a[j]+1 then sq = sq + (n-b[i]-a[j]-1)*(n-b[i]-a[j])/2;
+       end;
+     end;
+
+     di = min(ci[r]-1,num_rows-ci[r]);
+     dj = min(cj[r]-1,num_cols-cj[r]);
+
+     if  ( ( n < ms ) or ( ( n = ms) and ( ( min(di,dj) < min(mi,mj) ) or
+       ( ( min(di,dj) = min(mi,mj) ) and ( di+dj < mi+mj ) ) ) ) ) then do;
+         mi = di;
+         mj = dj;
+         mr = r;
+       end;
+   end;
+
+   print mr ':' ms mi mj;
+   for {<i,j> in NODES}
+     if ( abs(i-ci[mr]) + abs(j-cj[mr]) > ms ) then
+        fix blacksink[i,j] = 0;
+
+   /* exactly one black sink */
+   con assign_blacksink:
+      sum {<i,j> in NODES} blacksink[i,j] = 1;
+   /* black sink must be assigned to black square */
+   con link_blacksink {<i,j> in NODES}:
+      blacksink[i,j] <= x[i,j,0];
+
+   /* f[i1,j1,i2,j2,r] = flow across arc <i1,j1,i2,j2> for region r */
+   var f {ARCS, REGIONS} >= 0;
+
+   /* flow balance constraints for connectedness */
+   set CLUES = setof {r in WHITEREGIONS} <ci[r],cj[r]>;
+   con balance {<i,j> in NODES diff CLUES, r in REGIONS}:
+      sum {<(i),(j),i2,j2> in ARCS} f[i,j,i2,j2,r]
+    - sum {<i1,j1,(i),(j)> in ARCS} f[i1,j1,i,j,r]
+    = x[i,j,r] - (if r = 0 then size[0] * blacksink[i,j]);
+
+   /* if f[i1,j1,i2,j2,r] > 0 then x[i1,j1,r] = x[i2,j2,r] = 1 */
+   /* note that the bound is tightened based on distance from the sink */
+   con link1 {<i1,j1,i2,j2> in ARCS, r in WHITEREGIONS}:
+      f[i1,j1,i2,j2,r] <= (size[r]-abs(i1-ci[r])-abs(j1-cj[r])) * x[i1,j1,r];
+   con link2 {<i1,j1,i2,j2> in ARCS, r in WHITEREGIONS}:
+      f[i1,j1,i2,j2,r] <= (size[r]-abs(i2-ci[r])-abs(j2-cj[r])) * x[i2,j2,r];
+
+   /* if f[i1,j1,i2,j2,0] > 0 then x[i1,j1,0] = x[i2,j2,0] = 1 */
+   /* note that the bound is tightened by localizing the blacksink */
+   con link3 {<i1,j1,i2,j2> in ARCS}:
+      f[i1,j1,i2,j2,0] <= (size[0]-max(1,abs(i1-ci[mr])+abs(j1-cj[mr])-ms)) * x[i1,j1,0];
+   con link4 {<i1,j1,i2,j2> in ARCS}:
+      f[i1,j1,i2,j2,0] <= (size[0]-max(1,abs(i2-ci[mr])+abs(j2-cj[mr])-ms)) * x[i2,j2,0];
+
+   /* note the sparser version of the constraint */
+   con rule4 {i in 1..num_rows-1, j in 1..num_cols-1}:
+     (x[i,j,0] + x[i,j+1,0] + x[i+1,j,0] + x[i+1,j+1,0]) <= 3;
+
+   /* simple cut constraints */
+   con extra {<i,j> in NODES, r in REGIONS: size[r] > 1}:
+     sum{<k,l> in NODES: abs(i-k)+abs(j-l)=1} x[k,l,r] >= x[i,j,r];
+
+   /* feasibility problem, so any objective suffices */
+   /* this one guides the black sink toward the lower right corner */
+   max dummy = sum {<i,j> in NODES} (i + j) * blacksink[i,j];
+
+   solve with milp / maxsols=1 varsel=maxinfeas emphasis=feasible;
+
+   for {<i,j> in NODES, r in REGIONS} x[i,j,r] = round(x[i,j,r]);
+   str solution {NODES} init 'W';
+   for {<i,j> in NODES: x[i,j,0].sol = 1} solution[i,j] = '*';
+   print solution;
+   print {<i,j> in NODES: round(blacksink[i,j]) = 1} blacksink;
+
+   /* check uniqueness */
+   set S0 init {<i,j> in NODES: x[i,j,0].sol = 0};
+   con uniqueness:
+      sum {<i,j> in S0} x[i,j,0] >= 1;
+   solve with milp / cuts=aggressive heuristics=none varsel=maxinfeas emphasis=feasible;
+   /* if infeasible then first solution is unique */
+quit;
+%mend solve;
+\end{comment}
+
+\section{Improvements}
+
+Although the formulation given in the previous section is valid in
+the sense that every feasible $x^*$ yields a solution to the puzzle,
+we can strengthen the formulation in several ways.
+
+For $r \in \WR$, define the set of possible cells for region $r$ as
+$\POSS{r} = \{(i,j) \in \N: |i-i_r| + |j-j_r| < \size{r}\}$. Since
+we cannot assign cell $(i,j)$ to region $r$ if $(i,j)$ is too far
+from $(i_r,j_r)$, we can fix
+\begin{equation}\label{fix0}
+\text{$x_{ijr} = 0$ for $r \in \WR,\ (i,j) \in \N \setminus
+\POSS{r}$}.
+\end{equation}
+
+For $r \in \WR$, let
+\begin{equation*}
+\begin{split}
+\text{PAIRS}_r = \{&(i,j) \in \POSS{r}, (k,\ell) \in \POSS{r}:
+\text{$i < k$ or ($i = k$ and $j < \ell$)}\\
+& \text{and
+$\max(i,k,i_r)-\min(i,k,i_r)+\max(j,\ell,j_r)-\min(j,\ell,j_r) \ge
+\size{r}$}\}.
+\end{split}
+\end{equation*} We cannot assign both $(i,j)$ and
+$(k,\ell)$ to region $r$ if more than $\size{r}$ white cells are
+required to connect both of them to $(i_r,j_r)$, so
+\begin{equation}\label{help}
+\text{$x_{ijr} + x_{k \ell r} \le 1$ for $r \in \WR,\ (i,j,k,\ell)
+\in \text{PAIRS}_r$}.
+\end{equation}
+
+If cell $(i,j)$ is assigned to a region $r$ with $\size{r} > 1$,
+then some adjacent cell must also be assigned to region $r$, so
+\begin{equation}\label{extra}
+\text{$x_{ijr} \le \sum\limits_{(i,j,k,\ell) \in \A} x_{klr} +
+\sum\limits_ {(k,\ell,i,j) \in \A} x_{klr}$ for $(i,j) \in N,\ r \in
+\R,\ \size{r}
+> 1$}.
+\end{equation}
+
+[Improvements to big M in \eqref{link1} and \eqref{link2}]
+
+[MORE]
+
+\section{Uniqueness}
+
+\emph{Nurikabe} puzzles are supposed to have unique solutions.  We
+can check uniqueness of a given feasible solution $x^*$ by adding a
+single constraint to the formulation.  Let $S_0 = \{(i,j) \in \N:
+x^*_{ij0} = 0\}$ be the set of white cells in the current solution.
+Then the following constraint cuts off this solution:
+\begin{equation}\label{uniqueness}
+\sum_{(i,j) \in S_0} x_{ij0} \ge 1.
+\end{equation}
+(The interpretation is that at least one white cell must change to
+black.) If the resulting formulation is infeasible, then the puzzle
+has a unique solution. Otherwise, we can continue adding such
+constraints to find all feasible solutions one at a time.  This
+technique applies more generally to any mathematical programming
+problem with binary variables $x_j$, $j \in \mathcal{N}$. To exclude
+a given feasible solution $x^*$, let $S_0 = \{j \in \mathcal{N}:
+x^*_j = 0\}$ and $S_1 = \{j \in \mathcal{N}: x^*_j = 1\}$ and
+include the constraint
+\begin{equation*}
+\sum_{j \in S_0} x_j + \sum_{j \in S_1} (1 - x_j) \ge 1.
+\end{equation*}
+
+%\bibliographystyle{amsplain}
+%\bibliography{}
+
+\end{document}

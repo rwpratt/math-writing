@@ -1,0 +1,227 @@
+\documentclass{article}
+\usepackage{mathmag}
+
+\usepackage{amsmath,amsthm}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{url}
+\usepackage{amsfonts}
+
+\usepackage{multicol}
+
+\usepackage{tikz}
+\usetikzlibrary{matrix,shapes,arrows}
+
+% NOTE mathmag.sty calls the text fonts. For this template we are using times.sty
+% from the standard LaTeX distribution.
+
+%% IF YOU HAVE FONTS INSTALLED you can use these math fonts to more
+%% closely approximate the final product.
+%\usepackage{mtpro2}
+%\usepackage{mathtime}
+
+\theoremstyle{theorem}
+\newtheorem{theorem}{Theorem}
+
+\theoremstyle{definition}
+\newtheorem*{definition}{Definition}
+\newtheorem*{remark}{Remark}
+
+\allowdisplaybreaks
+
+\makeatletter
+\@addtoreset{footnote}{page}
+\makeatother
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{document}
+
+
+\title{Proof Without Words: Counting Postgame Handshakes Between Two $n$-Person Teams}
+
+\author{Author Name\\               %%%% Leave ALL of these as is in your initial submission
+\scriptsize affiliation line 1\\    %%%% to allow for double blind reviewing.
+affiliation line 2\\                %%%% They should be filled in when you are submitting
+email address}                      %%%% your final manuscript.
+
+\maketitle
+
+\begin{theorem}
+For integer $n \ge 0$,
+$$1 + 2 + \dots + (n-1) + n + (n-1) + \dots + 2 + 1 = n^2.$$
+\end{theorem}
+
+\begin{proof}\
+\begin{center}
+\begin{tikzpicture}
+\matrix[matrix of math nodes
+,row sep=0.15in
+,every node/.style={draw=none}
+]
+{
+\node (bn) {$n$}; & \node (bnm1) {$n-1$}; & \node (bdots) {$\cdots$}; & \node (b2) {2}; & \node (b1) {1}; \\
+& & & & \node (a1) {1}; & \node (a2) {2}; & \node (adots) {$\cdots$}; & \node (anm1) {$n-1$}; & \node (an) {$n$}; \\
+};
+\path
+(a1) edge (b1)
+;
+\end{tikzpicture}
+\end{center}
+\begin{center}
+\begin{tikzpicture}
+\matrix[matrix of math nodes
+,row sep=0.15in
+,every node/.style={draw=none}
+]
+{
+\node (bn) {$n$}; & \node (bnm1) {$n-1$}; & \node (bdots) {$\cdots$}; & \node (b2) {2}; & \node (b1) {1}; \\
+& & & \node (a1) {1}; & \node (a2) {2}; & \node (adots) {$\cdots$}; & \node (anm1) {$n-1$}; & \node (an) {$n$}; \\
+};
+\path
+(a1) edge (b2)
+(a2) edge (b1)
+;
+\end{tikzpicture}
+\end{center}
+\begin{center}
+\begin{tikzpicture}
+\matrix[matrix of math nodes
+,row sep=0.15in
+,every node/.style={draw=none}
+]
+{
+\node (bn) {$n$}; & \node (bnm1) {$n-1$}; & \node (bdots) {$\cdots$}; & \node (b2) {2}; & \node (b1) {1}; \\
+& \node (a1) {1}; & \node (a2) {2}; & \node (adots) {$\cdots$}; & \node (anm1) {$n-1$}; & \node (an) {$n$}; \\
+};
+\path
+(a1) edge (bnm1)
+(a2) edge (bdots)
+(adots) edge (b2)
+(anm1) edge (b1)
+;
+\end{tikzpicture}
+\end{center}
+\begin{center}
+\begin{tikzpicture}
+\matrix[matrix of math nodes
+,row sep=0.15in
+,every node/.style={draw=none}
+]
+{
+\node (bn) {$n$}; & \node (bnm1) {$n-1$}; & \node (bdots) {$\cdots$}; & \node (b2) {2}; & \node (b1) {1}; \\
+\node (a1) {1}; & \node (a2) {2}; & \node (adots) {$\cdots$}; & \node (anm1) {$n-1$}; & \node (an) {$n$}; \\
+};
+\path
+(a1) edge (bn)
+(a2) edge (bnm1)
+(adots) edge (bdots)
+(anm1) edge (b2)
+(an) edge (b1)
+;
+\end{tikzpicture}
+\end{center}
+\begin{center}
+\begin{tikzpicture}
+\matrix[matrix of math nodes
+,row sep=0.15in
+,every node/.style={draw=none}
+]
+{
+& \node (bn) {$n$}; & \node (bnm1) {$n-1$}; & \node (bdots) {$\cdots$}; & \node (b2) {2}; & \node (b1) {1}; \\
+\node (a1) {1}; & \node (a2) {2}; & \node (adots) {$\cdots$}; & \node (anm1) {$n-1$}; & \node (an) {$n$}; \\
+};
+\path
+(a2) edge (bn)
+(adots) edge (bnm1)
+(anm1) edge (bdots)
+(an) edge (b2)
+;
+\end{tikzpicture}
+\end{center}
+\begin{center}
+\begin{tikzpicture}
+\matrix[matrix of math nodes
+,row sep=0.15in
+,every node/.style={draw=none}
+]
+{
+& & & \node (bn) {$n$}; & \node (bnm1) {$n-1$}; & \node (bdots) {$\cdots$}; & \node (b2) {2}; & \node (b1) {1}; \\
+\node (a1) {1}; & \node (a2) {2}; & \node (adots) {$\cdots$}; & \node (anm1) {$n-1$}; & \node (an) {$n$}; \\
+};
+\path
+(anm1) edge (bn)
+(an) edge (bnm1)
+;
+\end{tikzpicture}
+\end{center}
+\begin{center}
+\begin{tikzpicture}
+\matrix[matrix of math nodes
+,row sep=0.15in
+,every node/.style={draw=none}
+]
+{
+& & & & \node (bn) {$n$}; & \node (bnm1) {$n-1$}; & \node (bdots) {$\cdots$}; & \node (b2) {2}; & \node (b1) {1}; \\
+\node (a1) {1}; & \node (a2) {2}; & \node (adots) {$\cdots$}; & \node (anm1) {$n-1$}; & \node (an) {$n$}; \\
+};
+\path
+(an) edge (bn)
+;
+\end{tikzpicture}
+\end{center}
+\[=\]
+\begin{center}
+\begin{tikzpicture}
+\matrix[matrix of math nodes
+,row sep=0.5in
+,column sep=0.15in
+,every node/.style={draw=none}
+]
+{
+\node (bn) {$n$}; & \node (bnm1) {$n-1$}; & \node (bdots) {$\cdots$}; & \node (b2) {2}; & \node (b1) {1}; \\
+\node (a1) {1}; & \node (a2) {2}; & \node (adots) {$\cdots$}; & \node (anm1) {$n-1$}; & \node (an) {$n$}; \\
+};
+\path
+(a1) edge (b1)
+(a1) edge (b2)
+%(a1) edge (bdots)
+(a1) edge (bnm1)
+(a1) edge (bn)
+(a2) edge (b1)
+(a2) edge (b2)
+%(a2) edge (bdots)
+(a2) edge (bnm1)
+(a2) edge (bn)
+%(adots) edge (b1)
+%(adots) edge (b2)
+%(adots) edge (bdots)
+%(adots) edge (bnm1)
+%(adots) edge (bn)
+(anm1) edge (b1)
+(anm1) edge (b2)
+%(anm1) edge (bdots)
+(anm1) edge (bnm1)
+(anm1) edge (bn)
+(an) edge (b1)
+(an) edge (b2)
+%(an) edge (bdots)
+(an) edge (bnm1)
+(an) edge (bn)
+;
+\end{tikzpicture}
+\end{center}
+\end{proof}
+
+Generalization to teams of size $m$ and $n$, with $m \ge n \ge 0$:
+\[
+1 + 2 + \dots + (n-1) + n(m-n+1) + (n-1) + \dots + 2 + 1 = m n.
+\]
+
+\begin{thebibliography}{3}
+
+\bibitem{nelsen1993proofs}
+Nelsen, R.~B. (1993). \textit{Proofs Without Words: Exercises in Visual Thinking.\/} Washington, DC: Mathematical Association of America.
+
+\end{thebibliography}
+
+\end{document}

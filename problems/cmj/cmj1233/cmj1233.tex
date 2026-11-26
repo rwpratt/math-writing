@@ -1,0 +1,55 @@
+\documentclass[12pt]{article}
+\usepackage{amsmath}
+\setlength{\parskip}{1ex}
+%\pagestyle{empty}
+
+\begin{document}
+
+\noindent Problem {\bf 1233} (September 2022)
+
+\medskip
+
+\noindent
+Suppose that $X$ and $Y$ are independent, uniform random variables over $[0,1]$.  Define $U_X$, $V_X$, and $B_X$ as follows: $U_X$ is uniform over $[0,X]$, $V_X$ is uniform over $[X,1]$, and $B_X\in\{0,1\}$, with $P(B_X=1)=X$, and $P(B_X=0)=1-X$.  Now define random variables $Z$ and $W_X$ as follows:
+$$Z=(Y-X){\bf 1}\{Y \ge X\} + (1-X+Y){\bf 1}\{Y<X\}, \text{ and}$$
+$$W_X=B_X \cdot U_X + (1 - B_X)V_X.$$
+Prove that both $Z$ and $W_X$ are uniform over $[0,1]$.  Here, ${\bf 1}[S]$ is the indicator function that is equal to $1$ if $S$ is true and $0$ otherwise.
+
+\medskip
+
+\noindent {\it Solution by Rob Pratt, Apex, NC.}
+
+\medskip
+
+\noindent
+Because $0\le Z \le 1$, we have $P(Z \le z) = 0$ for $z < 0$ and $P(Z \le z) = 1$ for $z > 1$.  For $z \in [0,1]$,
+\begin{align*}
+P\left(Z \le z\right)
+&= \int_0^1 \int_0^1 P\left(Z \le z \mid X = x, Y = y\right) \mathrm{d}x\, \mathrm{d}y \\
+&= \int_0^1 \int_0^1 P\left(Z \le z \mid X = x, Y = y, Y \ge X\right) P\left(Y \ge X \mid X = x, Y = y\right) \mathrm{d}x\, \mathrm{d}y \\
+&\quad + \int_0^1 \int_0^1 P\left(Z \le z \mid X = x, Y = y, Y < X\right) P\left(Y < X \mid X = x, Y = y\right) \mathrm{d}x\, \mathrm{d}y \\
+&= \int_0^1 \int_0^y P\left(Y - X \le z \mid X = x, Y = y\right) \mathrm{d}x\, \mathrm{d}y \\
+&\quad + \int_0^1 \int_y^1 P\left(1 - X + Y \le z \mid X = x, Y = y\right) \mathrm{d}x\, \mathrm{d}y \\
+%&= \int_0^1 \int_0^y P\left(y - x \le z\right) \mathrm{d}x\, \mathrm{d}y + \int_0^1 \int_y^1 P\left(1 - x + y \le z\right) \mathrm{d}x\, \mathrm{d}y \\
+&= \int_0^1 \int_{\max(y-z,0)}^y \mathrm{d}x\, \mathrm{d}y + \int_0^1 \int_{\min(1+y-z,1)}^1 \mathrm{d}x\, \mathrm{d}y \\
+&= \int_0^z \int_0^y \mathrm{d}x\, \mathrm{d}y + \int_z^1 \int_{y-z}^y \mathrm{d}x\, \mathrm{d}y
++ \int_0^z \int_{1+y-z}^1 \mathrm{d}x\, \mathrm{d}y + \int_z^1 \int_{1}^1 \mathrm{d}x\, \mathrm{d}y \\
+&= \int_0^z y\, \mathrm{d}y + \int_z^1 z\, \mathrm{d}y + \int_0^z (z-y) \mathrm{d}y + 0 = \int_0^1 z\, \mathrm{d}y = z,
+\end{align*}
+so $Z$ is uniform over $[0,1]$.
+
+\noindent
+Because $0\le W_X \le 1$, we have $P(W_X \le w) = 0$ for $w < 0$ and ${P(W_X \le w) = 1}$ for $w > 1$.  For $w \in [0,1]$,
+\begin{align*}
+P\left(W_X \le w\right)
+&= \int_0^1 P\left(W_X \le w \mid X = x\right) \mathrm{d}x \\
+&= \int_0^1 \sum_{k\in\{1,0\}} P\left(W_X \le w \mid X = x, B_X = k\right) P\left(B_X = k \mid X = x\right) \mathrm{d}x \\
+%&= \int_0^1 \left(P\left(W_X \le w \mid X = x, B_X = 1\right)x + P\left(W_X \le w \mid X = x, B_X = 0\right) (1-x)\right) \mathrm{d}x \\
+&= \int_0^1 P\left(U_X \le w \mid X = x\right)x\, \mathrm{d}x + \int_0^1 P\left(V_X \le w \mid X = x\right) (1-x) \mathrm{d}x \\
+&= \int_0^w P\left(U_X \le w \mid X = x\right) x\, \mathrm{d}x + \int_w^1 P\left(U_X \le w \mid X = x\right) x\, \mathrm{d}x \\
+&\quad + \int_0^w P\left(V_X \le w \mid X = x\right) (1-x) \mathrm{d}x + \int_w^1 P\left(V_X \le w \mid X = x\right) (1-x) \mathrm{d}x \\
+&= \int_0^w 1 x\, \mathrm{d}x + \int_w^1 \frac{w-0}{x-0} x\, \mathrm{d}x + \int_0^w \frac{w-x}{1-x} (1-x) \mathrm{d}x + \int_w^1 0 (1-x) \mathrm{d}x \\
+&= \int_0^w x\, \mathrm{d}x + \int_w^1 w\, \mathrm{d}x + \int_0^w (w-x) \mathrm{d}x + 0 = \int_0^1 w\, \mathrm{d}x = w,
+\end{align*}
+so $W_X$ is uniform over $[0,1]$.
+\end{document}

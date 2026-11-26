@@ -1,0 +1,49 @@
+\documentclass[12pt]{article}
+\usepackage{amsmath,amssymb}
+\setlength{\parskip}{1ex}
+\pagestyle{empty}
+
+\begin{document}
+
+\noindent Problem {\bf 1083} (September 2016)
+
+\medskip
+
+\noindent
+Evaluate
+\[
+\sum_{n=0}^\infty \frac{16n^2+4n-1}{(4n+2)!}.
+\]
+
+\medskip
+
+\noindent {\it Solution by Rob Pratt, Washington, DC.}
+
+\medskip
+First note that
+\begin{equation}\label{eq1}
+\frac{i^n+(-1)^n+(-i)^n+1}{4} = 
+\begin{cases}
+1 & \text{if $4$ divides $n$},\\
+0 & \text{otherwise}.
+\end{cases}
+\end{equation}
+Weighting the terms of a series by \eqref{eq1} picks out every fourth term as follows:
+\begin{equation}\label{eq2}
+\sum_{n=0}^\infty \frac{i^n+(-1)^n+(-i)^n+1}{4}\ a_n =
+\sum_{n=0}^\infty a_{4n}.
+\end{equation}
+Applying \eqref{eq2} with $a_n = 1/n!-2/(n+1)!+1/(n+2)!$ yields
+\begin{align*}
+ &\sum_{n=0}^\infty \frac{16n^2+4n-1}{(4n+2)!} = \sum_{n=0}^\infty\frac{(4n+2)(4n+1)-2(4n+2)+1}{(4n+2)!}\\
+ &= \sum_{n=0}^\infty\left(\frac{1}{(4n)!} - \frac{2}{(4n+1)!} + \frac{1}{(4n+2)!}\right)\\
+ &= \sum_{n=0}^\infty \frac{i^n+(-1)^n+(-i)^n+1}{4}\left(\frac{1}{n!} - \frac{2}{(n+1)!} + \frac{1}{(n+2)!}\right) \quad \text{by \eqref{eq2}}\\
+ &= \frac{1}{4}\sum_{n=0}^\infty \left(\frac{i^n+(-1)^n+(-i)^n+1}{n!} - \frac{2(i^n+(-1)^n+(-i)^n+1)}{(n+1)!} + \frac{i^n+(-1)^n+(-i)^n+1}{(n+2)!}\right)\\
+ \begin{split}
+ &= \frac{1}{4} \left[\left(e^i+e^{-1}+e^{-i}+e\right) - 2\left(\frac{e^i-1}{i}+\frac{e^{-1}-1}{-1}+\frac{e^{-i}-1}{-i}+\frac{e-1}{1}\right)\right.\\
+ &\quad +\left.\left(\frac{e^i-1-i}{i^2}+\frac{e^{-1}-1-(-1)}{(-1)^2} + \frac{e^{-i}-1-(-i)}{(-i)^2}+\frac{e-1-1}{1^2}\right)\right]
+ \end{split}\\
+ &= \frac{4e^{-1}+2i e^i - 2i e^{-i}}{4} \\
+ &= 1/e - \sin 1.
+\end{align*}
+\end{document}

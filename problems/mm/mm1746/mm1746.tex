@@ -1,0 +1,124 @@
+\documentclass[12pt]{article}
+\usepackage{amsmath}
+\setlength{\parskip}{1ex}
+%\pagestyle{empty}
+
+\newcommand{\E}[1]{\mathrm{E}[#1]}
+\newcommand{\V}[1]{\mathrm{V}[#1]}
+
+\begin{document}
+
+\noindent Problem {\bf 1746} (June 2006)
+
+\medskip
+
+Alice and Bob play a game in which they alternately flip a (biased)
+coin that has probability $p$ of coming up heads when tossed.  Alice
+goes first.  With one possible exception, each player flips the coin
+once per turn.  The first player to have cumulatively flipped $k$
+heads is the winner.  To compensate for Alice's advantage in going
+first, Bob gets a second flip on his first turn if his first flip
+turns up tails; this is the exception.  (Note that if $k=1$, Bob may
+not get to flip at all.)
+
+For each of the cases $k=1$ and $k=2$, determine the value of $p$
+for which the game is fair, and calculate the expected value and
+variance of the number of flips in the game when $p$ takes on this
+value.
+
+\medskip
+
+\noindent {\it Solution by Rob Pratt and Emily Lada, Raleigh, NC.}
+
+\medskip
+
+Starting with Alice's second turn, let state $(i,j)$ denote that the
+current player needs $i$ more heads to win and the opponent needs
+$j$ more heads to win. Let $P_{ij}$ denote the probability that the
+current player wins, starting from state $(i,j)$.  Define random
+variable $X_{ij}$ to be the number of flips needed to terminate,
+starting from state $(i,j)$. Let $E_{ij} = \E{X_{ij}}$ and $E^2_{ij}
+= \E{X_{ij}^2}$. By conditioning on whether the next flip is heads
+or tails, we obtain %the linear system
+\begin{align}\label{p}
+%P_{0j} &= 1 &&1 \le j \le k, \nonumber \\
+P_{i0} &= 0 &&1 \le i \le k, \nonumber \\
+P_{ij} &= p (1-P_{j,i-1}) + (1-p)(1-P_{ji}) &&1 \le i \le k,\ 1 \le
+j \le k.
+\end{align}
+Similarly,
+\begin{align}\label{e}
+%E_{0j} &= 0 &&1 \le j \le k, \nonumber \\
+E_{i0} &= 0 &&1 \le i \le k, \nonumber \\
+E_{ij} &= 1 + p\ E_{j,i-1} + (1-p) E_{ji} &&1 \le i \le k,\ 1 \le j
+\le k.
+\end{align}
+Also,
+\begin{align}\label{e2}
+%E^2_{0j} &= 0 &&1 \le j \le k, \nonumber \\
+E^2_{i0} &= 0 &&1 \le i \le k, \nonumber \\
+E^2_{ij} &= p\ \E{(1+X_{j,i-1})^2} + (1-p) \E{(1+X_{ji})^2} \\
+&= 1 + 2p\ E_{j,i-1} + p\ E^2_{j,i-1} \nonumber \\
+&\quad + 2(1-p) E_{ji} + (1-p) E^2_{ji} &&1 \le i \le k,\ 1 \le j
+\le k. \nonumber
+\end{align}
+
+We compute the desired quantities for $k=1$ and $k=2$ by
+conditioning on the flips before Alice's second turn.  For $k=1$,
+these four flip sequences are H, TH, TTH, and TTT.  The probability
+that Alice wins is therefore
+\begin{equation*}
+p \cdot 1 + p(1-p)P_{10} + p(1-p)^2 P_{10} + (1-p)^3 P_{11} =p +
+(1-p)^3 / (2-p),
+\end{equation*}
+where we have substituted the values $P_{10} = 0$ and $P_{11} = 1 /
+(2-p)$ obtained from solving \eqref{p}.  Setting this probability
+equal to $1/2$ and solving for $p$ yields $p=1-1/\sqrt{2}$.  We
+could compute the expected value and variance of the number of flips
+by applying the same conditioning argument and substituting the
+solutions of \eqref{e} and \eqref{e2}.  But it is simpler to
+recognize that, for $k=1$ only, the number of flips is a geometric
+random variable with success probability $p$.  So the expected value
+is $1/p = 1/(1-1/\sqrt{2}) = 2+\sqrt{2}$, and the variance is
+$(1-p)/p^2 = 4+3\sqrt{2}$.
+
+For $k=2$, the six possible flip sequences before Alice's second
+turn are HH, HTH, HTT, TH, TTH, and TTT.  So Alice wins with
+probability
+\begin{align*}
+&(p^2 + p^2 (1-p)) P_{11} + p (1-p)^2 P_{12} + (p (1-p) +
+p (1-p)^2) P_{21} + (1-p)^3 P_{22}\\
+&=(4-7p+6p^2-2p^3)/(2-p)^3,
+\end{align*}
+where we have substituted the values $P_{11} = 1 / (2-p)$, $P_{12} =
+(3-2p) / (2-p)^2$, $P_{21} = (1-p) / (2-p)^2$, and $P_{22} =
+(4-5p+2p^2) / (2-p)^3$ obtained from solving \eqref{p}.  Setting
+this probability equal to $1/2$ and solving for $p$ yields
+$p=1-1/\sqrt{3}$. By applying the same conditioning argument and
+substituting the solution of \eqref{e}, we compute the expected
+number of flips as
+\begin{align*}
+&\quad p^2 (2 + E_{11}) + p^2 (1-p) (3 + E_{11}) + p (1-p)^2 (3 +
+E_{12})\\
+&\quad + p (1-p) (2 + E_{21}) + p (1-p)^2 (3 + E_{21}) + (1-p)^3 (3 + E_{22})\\
+&= (5-2p+p^2-p^3)/(p(2-p))\\
+&= 7/2 + 5/\sqrt{3}.
+\end{align*}
+Similarly, we use conditioning and the solutions of \eqref{e} and
+\eqref{e2} to compute the second moment of the number of flips as
+\begin{align*}
+&\quad p^2 \E{(2 + X_{11})^2} + p^2 (1-p) \E{(3 + X_{11})^2} + p
+(1-p)^2 \E{(3 + X_{12})^2}\\
+&\quad + p (1-p) \E{(2 + X_{21})^2} + p (1-p)^2 \E{(3 + X_{21})^2} + (1-p)^3
+\E{(3 + X_{22})^2}\\
+&= p^2 (4 + 4 E_{11} + E^2_{11}) + p^2 (1-p) (9 + 6 E_{11} +
+E^2_{11}) + p (1-p)^2 (9 + 6 E_{12} + E^2_{12})\\
+&\quad + p (1-p) (4 + 4 E_{21} + E^2_{21}) + p (1-p)^2 (9 + 6 E_{21}
++ E^2_{21})
++ (1-p)^3 (9 + 6 E_{22} + E^2_{22})\\
+&= 3(12-14p+7p^2-3p^4+p^5)/(p^2(2-p)^2)\\
+&= 39/2 + 17\sqrt{3}.
+\end{align*}
+Hence, the variance is $(39/2 + 17\sqrt{3}) - (7/2 + 5/\sqrt{3})^2 =
+16 \sqrt{3} - 13/12$.
+\end{document}

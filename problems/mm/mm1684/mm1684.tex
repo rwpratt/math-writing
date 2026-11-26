@@ -1,0 +1,76 @@
+\documentclass[12pt]{article}
+\usepackage{amsmath,amsfonts}
+\setlength{\parskip}{1ex}
+\pagestyle{empty}
+
+\newcommand{\Fix}{\text{Fix}}
+
+\begin{document}
+
+\noindent Problem {\bf 1684} (December 2003)
+
+\medskip
+
+Let $S$ be the set of all words of length $n$ in two letters, say
+$a$ and $b$.  Define an equivalence relation on $S$ as follows:
+given a word $W$, the reverse $W$, the complement of $W$ (that is,
+change all $a$s to $b$s and all $b$s to $a$s) and the reverse of
+the complement are all equivalent to $W$. Find the number of
+equivalence classes of $S$ that do not contain any palindromes.
+
+\medskip
+
+\noindent {\it Solution by Rob Pratt, Chapel Hill, NC.}
+
+\medskip
+
+We apply the Cauchy-Frobenius-Burnside Theorem, which states that
+the number of equivalence classes of a finite set $X$ under the
+action of a finite group $G$ is
+\[\frac{1}{\left|G\right|} \sum_{g \in G} \left|\Fix(g)\right|,\]
+where $\Fix(g) = \left\{x \in X: g \cdot x = x\right\}$ is the set
+of fixed points of $g \in G$. Let $1,r,c: S \rightarrow S$ denote
+the identity, reverse, and complement functions, respectively.
+Then the set $G = \{1,r,c,r \circ c\}$ forms a group, where the
+group operation is function composition.  Note that $r \circ r = c
+\circ c = 1$, $r \circ c = c \circ r$, and palindromicity is
+invariant under the action of $G$. Let $P = \left\{W \in S: r(W) =
+W\right\}$ be the set of palindromes in $S$. Since each palindrome
+is completely determined by its first half, we have $|P| =
+2^{\lceil n/2 \rceil}$.  We consider the action of $G$ on each of
+$S$ and $P$ and then take the difference to obtained the desired
+count.
+
+For $X = S$, we have $\Fix(1) = S$, $\Fix(r) = P$, and $\Fix(c) =
+\emptyset$.  Each word in $\Fix(r \circ c)$ is completely
+determined by its first half if $n$ is even, and $\Fix(r \circ c)
+= \emptyset$ if $n$ is odd (the middle letter changes). So the
+number of equivalence classes of $S$ is
+\begin{equation}
+\frac{2^n + 2^{\lceil n/2 \rceil} + 0 + (1 - n \bmod 2)\
+2^{n/2}}{4} =
+\begin{cases}
+2^{n-2} + 2^{n/2-1} &\text{if $n$ is even}, \\
+2^{n-2} + 2^{\lceil n/2 \rceil - 2} &\text{if $n$ is odd}.
+\end{cases}
+\end{equation}
+%
+For $X = P$, we have $\Fix(1) = \Fix(r) = P$ and $\Fix(c) = \Fix(r
+\circ c) = \emptyset$.  So the number of equivalence classes of
+$P$ is
+\begin{equation}
+\frac{2^{\lceil n/2 \rceil} + 2^{\lceil n/2 \rceil} + 0 + 0}{4} =
+2^{\lceil n/2 \rceil - 1}.
+\end{equation}
+%
+Subtracting (2) from (1) yields the number of equivalence classes
+of $S \setminus P$:
+\[
+\frac{2^n - 2^{\lceil n/2 \rceil} + (1 - n \bmod 2)\ 2^{n/2}}{4} =
+\begin{cases}
+2^{n-2} &\text{if $n$ is even}, \\
+2^{n-2} - 2^{\lceil n/2 \rceil - 2} &\text{if $n$ is odd}.
+\end{cases}
+\]
+
+\end{document}

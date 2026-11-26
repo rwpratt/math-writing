@@ -1,0 +1,39 @@
+\documentclass[12pt]{article}
+\usepackage{amsmath}
+\setlength{\parskip}{1ex}
+\pagestyle{empty}
+
+\begin{document}
+
+\noindent Problem {\bf 11520} (August-September 2010)
+
+\medskip
+
+Let $n$ and $k$ be integers with $1 \le k \le n$, and let $A$ be a set of $n$ real numbers.  For $i$ with $1 \le i \le n$, let $S_i$ be the set of all subsets of $A$ with $i$ elements, and let $\sigma_i = \sum_{s \in S_i} \max(s)$.  Express the $k$th smallest element of $A$ as a linear combination of $\sigma_1,\dots,\sigma_n$.
+
+\medskip
+
+\noindent {\it Solution by Rob Pratt, Raleigh, NC.}
+
+\medskip
+
+Write $A = \{a_1,\dots,a_n\}$, with $a_1 < \dots < a_n$.  We show that $a_k = \sum_{i=k}^n (-1)^{i-k} \binom{i-1}{k-1} \sigma_i$.  First note that
+$\sigma_i 
+%= \sum_{s \in S_i} \max(s) 
+%= \sum_{s \in S_i} \sum_{j=1}^n [a_j = \max(s)] a_j 
+%= \sum_{j=1}^n a_j \sum_{s \in S_i} [a_j = \max(s)] 
+= \sum_{j=i}^n \binom{j-1}{i-1} a_j$,
+since there are $\binom{j-1}{i-1}$ subsets of $A$ with $i$ elements and maximum element $a_j$.  Then
+\begin{align*}
+\sum_{i=k}^n (-1)^{i-k} \binom{i-1}{k-1} \sigma_i 
+&= \sum_{i=k}^n (-1)^{i-k} \binom{i-1}{k-1} \sum_{j=i}^n \binom{j-1}{i-1} a_j \\
+&= \sum_{j=k}^n a_j \sum_{i=k}^j (-1)^{i-k} \binom{i-1}{k-1} \binom{j-1}{i-1} \\
+&= \sum_{j=k}^n a_j \sum_{i=k}^j (-1)^{i-k} \binom{j-1}{k-1} \binom{j-k}{i-k} \\
+&= \sum_{j=k}^n a_j \binom{j-1}{k-1} \sum_{i=k}^j (-1)^{i-k} \binom{j-k}{i-k} \\
+&= \sum_{j=k}^n a_j \binom{j-1}{k-1} \sum_{i=0}^{j-k} (-1)^i \binom{j-k}{i} \\
+&= \sum_{j=k}^n a_j \binom{j-1}{k-1} [j-k=0] \\
+&= a_k,
+\end{align*}
+as claimed.
+
+\end{document}

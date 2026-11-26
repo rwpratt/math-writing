@@ -1,0 +1,107 @@
+\documentclass[12pt]{article}
+\usepackage{amsmath}
+\setlength{\parskip}{1ex}
+%\pagestyle{empty}
+
+\newcommand{\Prob}[1]{\mathrm{Prob}[#1]}
+\newcommand{\E}[1]{\mathrm{E}[#1]}
+\renewcommand{\labelenumi}{(\alph{enumi})}
+
+\begin{document}
+
+\noindent Problem {\bf 11181} (November 2005)
+
+\medskip
+
+An urn contains $n$ red balls and $m$ blue balls.  The red balls are
+numbered 1 to $n$.  Balls are drawn at random (without replacement)
+until a blue ball is drawn, and the numbers on the red balls that
+were drawn are noted.
+
+Let $X$ be the maximum of the noted numbers, and let $Y$ be their
+minimum.  If the first ball drawn is blue, then $X=Y=0$.
+\begin{enumerate}
+\item Find $\Prob{\text{$X = x$ and $Y = y$}}$.
+\item Show that $\E{X} + \E{Y} = n (n + 1) / (n + m)$.
+\item Show that $\E{X} = n - m (H_{n+m} - H_m)$, where $H_k$ denotes $\sum_{j=1}^k 1/j$.
+\end{enumerate}
+
+\medskip
+
+\noindent {\it Solution by Rob Pratt, Raleigh, NC, and Feng Chen,
+Chapel Hill, NC.}
+
+\medskip
+
+\enlargethispage*{0.6in}
+
+\begin{enumerate}
+\item
+Let $p(x,y) = \Prob{\text{$X = x$ and $Y = y$}}$.  Then $p(0,0) = m
+/ (n + m)$, the probability that the first ball drawn is blue.
+Similarly, for $x > 0$,
+\[p(x,x) = \frac{1}{n + m} \cdot \frac{m}{n + m - 1} =
+\frac{m}{(n + m)(n + m - 1)},\] the probability that the first ball
+drawn is $x$ and the second ball drawn is blue.  Now note that $X$
+and $Y$ do not change if the balls are drawn with replacement.
+Furthermore, we may continue to draw balls after a blue ball is
+drawn, as long as we do not include them in the computation of $X$
+and $Y$.  With this viewpoint, let $u \prec v$ denote that the first
+draw of $u$ precedes the first draw of $v$, and let $b$ denote any
+blue. For $x > y$,
+\begin{align*}
+p(x,y) &= \Prob{x \prec y \prec b \prec z\not\in [y,x]} +
+\Prob{y \prec x \prec b \prec z\not\in [y,x]} \\
+&= 2 \cdot \Prob{x \prec y \prec b \prec z\not\in [y,x]} \\
+%&= 2 \cdot \Prob{x \prec \{y, b, z\not\in [y,x]\}} \cdot \Prob{y
+%\prec \{b, z\not\in [y,x]\}} \cdot \Prob{b \prec z\not\in [y,x]}\\
+&= 2 \cdot \frac{\frac{1}{n+m}}{\frac{1}{n+m}+\frac{n+m-x+y}{n+m}}
+\cdot \frac{\frac{1}{n+m}}{\frac{1}{n+m}+\frac{n+m-x+y-1}{n+m}}
+\cdot \frac{\frac{m}{n+m}}{\frac{m}{n+m}+\frac{n-x+y-1}{n+m}} \\
+&= \frac{2m}{(n+m-x+y+1)(n+m-x+y)(n+m-x+y-1)}.
+\end{align*}
+\item We compute the expectation by conditioning on $R$, the number of red balls drawn
+(with replacement).  For $r \ge 1$, we have
+\newpage
+\enlargethispage*{0.8in}
+\begin{align}\label{exr}
+\E{X | R = r} &= \sum_{x=1}^n \Prob{X \ge x | R = r} %\nonumber \\ &
+= \sum_{x=1}^n \left(1 - \Prob{X < x | R = r}\right) \nonumber \\
+&= n - \sum_{x=1}^n \left(\frac{x-1}{n}\right)^r
+\end{align}
+and
+\[
+\E{Y | R = r} = \sum_{y=1}^n \Prob{Y \ge y | R = r} = \sum_{y=1}^n
+\left(1 - \frac{y-1}{n}\right)^r.
+\]
+So
+\[
+\E{X + Y | R = r} = n - \sum_{x=1}^n \left(\frac{x-1}{n}\right)^r +
+\sum_{y=1}^n \left(1 - \frac{y-1}{n}\right)^r = n + 1,
+\]
+which implies that
+\begin{align*}
+\E{X} + \E{Y} &= \sum_{r=1}^\infty \E{X + Y | R = r} \cdot
+\Prob{R=r}
+= \sum_{r=1}^\infty (n+1) \cdot \Prob{R=r} \\
+&= (n+1) \cdot \Prob{R \ge 1} = (n+1) \frac{n}{n+m} =
+\frac{n(n+1)}{n+m}.
+\end{align*}
+%\newpage
+\item
+From \eqref{exr}, we have
+\begin{align*}
+\E{X} &= \sum_{r=1}^\infty \E{X| R = r} \cdot \Prob{R=r} \\
+&= \sum_{r=1}^\infty \left(n - \sum_{x=1}^n \left(\frac{x-1}{n}\right)^r\right)
+\left(\frac{n}{n+m}\right)^r \frac{m}{n+m} \\
+&= \frac{m}{n+m} \left[n \sum_{r=1}^\infty
+\left(\frac{n}{n+m}\right)^r - \sum_{x=1}^n \sum_{r=1}^\infty
+\left(\frac{x-1}{n+m}\right)^r\right] \\
+&= \frac{m}{n+m} \left[n \cdot \frac{n}{m} - \sum_{x=1}^n \frac{x-1}{n+m-x+1}\right] \\
+&= \frac{m}{n+m} \left[\frac{n^2}{m} - \sum_{x=1}^n \left(\frac{n+m}{n+m-x+1} - 1\right)\right] \\
+&= \frac{m}{n+m} \left(\frac{n^2}{m} + n\right) - m \sum_{x=1}^n
+\frac{1}{n+m-x+1} = n - m (H_{n+m} - H_m). \\
+\end{align*}
+\end{enumerate}
+
+\end{document}

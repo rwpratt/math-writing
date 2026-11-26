@@ -1,0 +1,42 @@
+\documentclass[12pt]{article}
+\usepackage{amsmath,amssymb}
+\setlength{\parskip}{1ex}
+\pagestyle{empty}
+\newcommand{\E}[1]{\mathbb{E}\left[#1\right]}
+\newcommand{\s}[2]{\left[#1 \atop #2\right]}
+
+\begin{document}
+
+\noindent Problem {\bf 2010} (December 2016)
+
+\medskip
+
+\noindent
+Let $k$ be a positive integer.  Consider the experiment of choosing a permutation $\pi$ of $k$ objects uniformly at random (i.e., any two permutations $\sigma$, $\pi$ are equally likely to be chosen). Let $N$ be the number of cycles of $\pi$.  Find the expected value $\E{N 2^N}$ of the random variable $N 2^N$, as a function of $k$.
+
+\medskip
+
+\noindent {\it Solution by Rob Pratt, Washington, DC.}
+
+\medskip
+Let $\s{k}{n}$ denote the (unsigned) Stirling number of the first kind, the number of $k$-permutations that contain exactly $n$ cycles.  It is well known that
+\begin{equation}\label{ogf}
+\sum_{n=1}^k \s{k}{n} x^n = \prod_{j=0}^{k-1} (x+j).
+\end{equation}
+Differentiating both sides of \eqref{ogf} with respect to $x$ yields
+\begin{equation}\label{dx}
+\sum_{n=1}^k \s{k}{n} n x^{n-1} = \left(\prod_{j=0}^{k-1} (x+j)\right) \sum_{i=0}^{k-1} \frac{1}{x+i}.
+\end{equation}
+Multiplying both sides of \eqref{dx} by $x/k!$, we then obtain
+\[
+\E{N x^N} = \sum_{n=1}^k \frac{\s{k}{n}}{k!} n x^n = \frac{x}{k!} \left(\prod_{j=0}^{k-1} (x+j)\right) \sum_{i=0}^{k-1} \frac{1}{x+i}.
+\]
+In particular,
+\[
+\E{N 2^N} 
+= \frac{2}{k!} \left(\prod_{j=0}^{k-1} (2+j)\right) \sum_{i=0}^{k-1} \frac{1}{2+i}
+= 2(k+1) (H_{k+1} - 1),
+\]
+where $H_m = \sum_{j=1}^m \frac{1}{j}$ denotes the $m$th harmonic number.
+
+\end{document}

@@ -1,0 +1,59 @@
+\documentclass[12pt]{article}
+\usepackage{cwpuzzle}
+\setlength{\parskip}{1ex}
+\pagestyle{empty}
+
+\begin{document}
+
+\noindent Problem {\bf 2175} (June 2023)
+
+\medskip
+
+\noindent
+For which integers $n \ge 3$ can the $n \times n$ square grid be colored black and white (using both colors at least once) so that every possible placement of a W pentomino (shown in the figure) on the grid covers an even number of black squares? The pentomino may be placed in any orientation.
+
+\begin{Puzzle}{3}{3}%
+|{} |{} |X  |.
+|{} |X  |X  |.
+|X  |X  |{} |.
+\end{Puzzle}
+
+\medskip
+
+\noindent {\it Solution by Rob Pratt, Apex, NC.}
+
+\medskip
+
+\noindent
+The following colorings certify feasibility for $n\in\{3,4,5\}$:
+\begin{figure}[ht]
+\begin{minipage}{0.3\textwidth}
+\begin{Puzzle}{3}{3}%
+|* |* |* |.
+|* |X |* |.
+|* |* |* |.
+\end{Puzzle}
+\end{minipage}
+\begin{minipage}{0.3\textwidth}
+\begin{Puzzle}{4}{4}%
+|* |* |* |* |.
+|* |X |X |* |.
+|* |X |X |* |.
+|* |* |* |* |.
+\end{Puzzle}
+\end{minipage}
+\begin{minipage}{0.3\textwidth}
+\begin{Puzzle}{5}{5}%
+|* |X |X |X |* |.
+|X |X |* |X |X |.
+|X |* |X |* |X |.
+|X |X |* |X |X |.
+|* |X |X |X |* |.
+\end{Puzzle}
+\end{minipage}
+\end{figure}
+
+\noindent
+Now define a graph $G_n$ with a node for each cell and an edge if there are two W pentominoes whose symmetric difference consists of the two cells.  For example, cells $(1,1)$ and $(3,4)$ yield an edge.  By parity, such pairs of cells must be the same color.  For $n \ge 6$, it turns out that $G_n$ has exactly one connected component, which implies that all cells must be the same color.  Hence there is no such bichromatic coloring for $n \ge 6$.  In fact, this same argument also shows that for $n \ge 6$ not all W pentominoes can cover an odd number of black squares.
+
+\end{document}

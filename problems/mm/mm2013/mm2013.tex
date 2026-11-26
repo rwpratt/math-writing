@@ -1,0 +1,48 @@
+\documentclass[12pt]{article}
+\usepackage{amsmath,amssymb}
+\setlength{\parskip}{1ex}
+\pagestyle{empty}
+
+\begin{document}
+
+\noindent Problem {\bf 2013} (February 2017)
+
+\medskip
+
+\noindent
+For a positive integer $n$, let $\mathcal{T}$ be the regular tetrahedron in $\mathbb{R}^3$ with vertices $O(0,0,0)$, $A(0,n,n)$, $B(n,0,n)$, and $C(n,n,0)$.  Show that the number $N$ of lattice points $(x,y,z)$ (i.e., points with integer coordinates $x$, $y$, $z$) lying inside or on the boundary of $\mathcal{T}$ is
+\[
+N = \frac{1}{3}(n+1)(n^2+2n+3).
+\]
+
+\medskip
+
+\noindent {\it Solutions by Rob Pratt, Washington, DC.}
+
+\medskip
+
+\noindent {\bf Solution I}
+
+Note that $\mathcal{T}$ is the $n$-fold dilation of the $3$-dimensional polytope with vertices $(0,0,0)$, $(0,1,1)$, $(1,0,1)$, and $(1,1,0)$.  The number of lattice points of the $n$-fold dilation of a $d$-dimensional integer polytope $\mathcal{P}$ is known to be a degree-$d$ polynomial in $n$ called the \emph{Ehrhart polynomial} of $\mathcal{P}$.  When $d=3$, the polynomial is determined by four values of $n$.  By inspection, the counts are 1, 4, 11, and 24 for $n=0$, 1, 2, and 3, respectively.  The formula for $N$ in the problem statement yields these same values and hence is correct for all $n$.
+\medskip
+
+\noindent {\bf Solution II}
+
+We partition the lattice points into triangular cross sections according to the value of the sum $s = x + y + z$.  For odd $s=2k-1\in\{1,3,\dots,2n-1\}$, we have $\binom{k}{2}$ points; for even $s=2k\in\{0,2,\dots,2n\}$, we have $\binom{k+2}{2}$ points.  Hence
+\[
+N = \sum_{k=1}^n \binom{k}{2} + \sum_{k=0}^n \binom{k+2}{2} 
+= \binom{n+1}{3} + \binom{n+3}{3}
+= \frac{1}{3}(n+1)(n^2+2n+3).
+\]
+\medskip
+
+\noindent {\bf Solution III}
+
+%The inequalities that define $\mathcal{T}$ are $x+y-z \ge 0$, $x-y+z \ge 0$, $-x+y+z \ge 0$, and $x+y+z \le 2n$.
+We apply the inclusion-exclusion principle.  Start with the $(n+1)^3$ points in $\{0,\dots,n\}^3$.  The portion outside of $\mathcal{T}$ consists of four congruent tetrahedra, each with $\sum_{k=1}^n \binom{k+1}{2} = \binom{n+2}{3}$ lattice points.
+Hence
+\[
+N = (n+1)^3 - 4\binom{n+2}{3} = \frac{1}{3}(n+1)(n^2+2n+3).
+\]
+
+\end{document}

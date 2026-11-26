@@ -1,0 +1,36 @@
+\documentclass[12pt]{article}
+\usepackage{amsmath}
+\setlength{\parskip}{1ex}
+\pagestyle{empty}
+
+\begin{document}
+
+\noindent Problem {\bf 877} (May 2008)
+
+\medskip
+
+\noindent For every nonnegative integer $n$, evaluate
+\[
+\int_0^\infty \frac{x^n}{e^x+\sum_{k=0}^n \frac{x^k}{k!}}\, \mathrm{d}x.
+\]
+
+\medskip
+
+\noindent {\it Solution by Rob Pratt, Raleigh, NC.}
+
+\medskip
+
+\noindent First note that
+\begin{align*}
+\frac{\mathrm{d}}{\mathrm{d}x} \ln \left(\frac{e^x}{e^x+\sum_{k=0}^n \frac{x^k}{k!}}\right) 
+&= \frac{\mathrm{d}}{\mathrm{d}x} \left(x - \ln \left(e^x+\sum_{k=0}^n \frac{x^k}{k!}\right)\right) \\
+&= 1 - \frac{1}{e^x+\sum_{k=0}^n \frac{x^k}{k!}} \frac{\mathrm{d}}{\mathrm{d}x} \left(e^x+\sum_{k=0}^n \frac{x^k}{k!}\right) \\
+&= 1 - \frac{e^x+\displaystyle{\sum_{k=0}^{n-1} \frac{x^k}{k!}}}{e^x+\displaystyle{\sum_{k=0}^n \frac{x^k}{k!}}} \\
+&= \frac{x^n/n!}{e^x+\displaystyle{\sum_{k=0}^n \frac{x^k}{k!}}}.
+\end{align*}
+Hence
+\[
+\int_0^\infty \frac{x^n}{e^x+\sum_{k=0}^n \frac{x^k}{k!}}\, \mathrm{d}x
+= n! \left. \ln \left(\frac{e^x}{e^x+\sum_{k=0}^n \frac{x^k}{k!}}\right) \right|_0^\infty = n! \left(\ln 1 - \ln \frac{1}{2} \right) = n! \ln 2.
+\]
+\end{document}

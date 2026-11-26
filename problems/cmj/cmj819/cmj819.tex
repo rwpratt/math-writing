@@ -1,0 +1,37 @@
+\documentclass[12pt]{article}
+\usepackage{amsmath}
+\setlength{\parskip}{1ex}
+\pagestyle{empty}
+
+\begin{document}
+
+\noindent Problem {\bf 819} (January 2006)
+
+\medskip
+
+\noindent For $n \ge 1$, evaluate
+\[\sum_{k=1}^\infty \frac{1}{k(k+1)(k+2)\cdots(k+n)}.
+\]
+
+\medskip
+
+\noindent {\it Solution by Rob Pratt, Raleigh, NC.}
+
+\medskip
+
+\noindent It is well known that $\displaystyle{\int_0^1 t^p
+(1-t)^q\,\mathrm{d}t = \frac{1}{(p+q+1) \binom{p+q}{p}}}$ for
+nonnegative integers $p$ and $q$. Taking $p=n+1$ and $q=k-1$, we can
+rewrite the series in the problem statement as
+\begin{align*}
+\sum_{k=1}^\infty \frac{(k-1)!}{(n+k)!} &=
+\frac{1}{(n+1)!} \sum_{k=1}^\infty \frac{1}{\binom{n+k}{n+1}} \\
+&= \frac{1}{(n+1)!} \sum_{k=1}^\infty (n+k+1) \int_0^1 t^{n+1} (1-t)^{k-1}\,\mathrm{d}t \\
+&= \frac{1}{(n+1)!} \int_0^1 t^{n+1} \left((n+1) \sum_{k=1}^\infty (1-t)^{k-1} + \sum_{k=1}^\infty k (1-t)^{k-1}\right)\,\mathrm{d}t \\
+&= \frac{1}{(n+1)!} \int_0^1 t^{n+1} \left(\frac{n+1}{t} + \frac{1}{t^2}\right)\,\mathrm{d}t \\
+&= \frac{1}{(n+1)!} \int_0^1 \left((n+1) t^n + t^{n-1}\right)\,\mathrm{d}t \\
+&= \frac{1}{(n+1)!} \left(1 + \frac{1}{n}\right) \\
+&= \frac{1}{n!\, n}.
+\end{align*}
+
+\end{document}

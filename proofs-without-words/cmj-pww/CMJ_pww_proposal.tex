@@ -1,0 +1,217 @@
+\documentclass{article}
+\usepackage{college-math-j}
+\usepackage{tikz}
+\usetikzlibrary{matrix,shapes,arrows}
+
+%% IF YOU HAVE FONTS INSTALLED
+%\usepackage{mtpro}
+%\usepackage{mathtime}
+
+\theoremstyle{theorem}
+\newtheorem{theorem}{Theorem}
+
+\theoremstyle{definition}
+\newtheorem*{definition}{Definition}
+\newtheorem*{remark}{Remark}
+
+\begin{document}
+
+\title{Proof Without Words: Counting Postgame Handshakes Between Two $n$-Person Teams}
+\author{} %%leave blank in initial submission to allow for double blind reviewing
+%\author{ }
+
+\maketitle
+
+%Notes authors should leave bios out altogether.
+
+%\begin{biog} %comment out in initial submission to allow for double blind reviewing
+%\item[\biogpic{\includegraphics[width=84pt]{Woodrow_Wilson.pdf}}Woodrow Wilson] (twwilson@princeton.edu) received his PhD in history and political science from Johns Hopkins University. He held visiting positions at Cornell and Wesleyan before joining the faculty at Princeton, where he was eventually appointed president of the university.  Among his proudest accomplishments was the abolition of eating clubs at Princeton on the grounds that they were elitist.
+
+%\item[\biogpic{\includegraphics[width=84pt]{Herbert_Hoover.pdf}}Herbert Hoover] (hchoover@stanford.edu) entered Stanford University in 1891, after failing all of the entrance exams except mathematics.  He received his BS degree in geology in 1895, spent time as a mining engineer, then was appointed by his co-author to the U.S. Food Administration and the Supreme Economic Council, where he orchestrated the greatest famine relief efforts of all time.
+%\end{biog}
+
+
+\noindent
+
+\begin{theorem}
+For integer $n \ge 0$,
+$$1 + 2 + \dots + (n-1) + n + (n-1) + \dots + 2 + 1 = n^2.$$
+\end{theorem}
+
+\begin{proof}\
+\begin{center}
+\begin{tikzpicture}
+\matrix[matrix of math nodes
+,row sep=0.15in
+,every node/.style={draw=none}
+]
+{
+\node (bn) {$n$}; & \node (bnm1) {$n-1$}; & \node (bdots) {$\cdots$}; & \node (b2) {2}; & \node (b1) {1}; \\
+& & & & \node (a1) {1}; & \node (a2) {2}; & \node (adots) {$\cdots$}; & \node (anm1) {$n-1$}; & \node (an) {$n$}; \\
+};
+\path
+(a1) edge (b1)
+;
+\end{tikzpicture}
+\end{center}
+\begin{center}
+\begin{tikzpicture}
+\matrix[matrix of math nodes
+,row sep=0.15in
+,every node/.style={draw=none}
+]
+{
+\node (bn) {$n$}; & \node (bnm1) {$n-1$}; & \node (bdots) {$\cdots$}; & \node (b2) {2}; & \node (b1) {1}; \\
+& & & \node (a1) {1}; & \node (a2) {2}; & \node (adots) {$\cdots$}; & \node (anm1) {$n-1$}; & \node (an) {$n$}; \\
+};
+\path
+(a1) edge (b2)
+(a2) edge (b1)
+;
+\end{tikzpicture}
+\end{center}
+\begin{center}
+\begin{tikzpicture}
+\matrix[matrix of math nodes
+,row sep=0.15in
+,every node/.style={draw=none}
+]
+{
+\node (bn) {$n$}; & \node (bnm1) {$n-1$}; & \node (bdots) {$\cdots$}; & \node (b2) {2}; & \node (b1) {1}; \\
+& \node (a1) {1}; & \node (a2) {2}; & \node (adots) {$\cdots$}; & \node (anm1) {$n-1$}; & \node (an) {$n$}; \\
+};
+\path
+(a1) edge (bnm1)
+(a2) edge (bdots)
+(adots) edge (b2)
+(anm1) edge (b1)
+;
+\end{tikzpicture}
+\end{center}
+\begin{center}
+\begin{tikzpicture}
+\matrix[matrix of math nodes
+,row sep=0.15in
+,every node/.style={draw=none}
+]
+{
+\node (bn) {$n$}; & \node (bnm1) {$n-1$}; & \node (bdots) {$\cdots$}; & \node (b2) {2}; & \node (b1) {1}; \\
+\node (a1) {1}; & \node (a2) {2}; & \node (adots) {$\cdots$}; & \node (anm1) {$n-1$}; & \node (an) {$n$}; \\
+};
+\path
+(a1) edge (bn)
+(a2) edge (bnm1)
+(adots) edge (bdots)
+(anm1) edge (b2)
+(an) edge (b1)
+;
+\end{tikzpicture}
+\end{center}
+\begin{center}
+\begin{tikzpicture}
+\matrix[matrix of math nodes
+,row sep=0.15in
+,every node/.style={draw=none}
+]
+{
+& \node (bn) {$n$}; & \node (bnm1) {$n-1$}; & \node (bdots) {$\cdots$}; & \node (b2) {2}; & \node (b1) {1}; \\
+\node (a1) {1}; & \node (a2) {2}; & \node (adots) {$\cdots$}; & \node (anm1) {$n-1$}; & \node (an) {$n$}; \\
+};
+\path
+(a2) edge (bn)
+(adots) edge (bnm1)
+(anm1) edge (bdots)
+(an) edge (b2)
+;
+\end{tikzpicture}
+\end{center}
+\begin{center}
+\begin{tikzpicture}
+\matrix[matrix of math nodes
+,row sep=0.15in
+,every node/.style={draw=none}
+]
+{
+& & & \node (bn) {$n$}; & \node (bnm1) {$n-1$}; & \node (bdots) {$\cdots$}; & \node (b2) {2}; & \node (b1) {1}; \\
+\node (a1) {1}; & \node (a2) {2}; & \node (adots) {$\cdots$}; & \node (anm1) {$n-1$}; & \node (an) {$n$}; \\
+};
+\path
+(anm1) edge (bn)
+(an) edge (bnm1)
+;
+\end{tikzpicture}
+\end{center}
+\begin{center}
+\begin{tikzpicture}
+\matrix[matrix of math nodes
+,row sep=0.15in
+,every node/.style={draw=none}
+]
+{
+& & & & \node (bn) {$n$}; & \node (bnm1) {$n-1$}; & \node (bdots) {$\cdots$}; & \node (b2) {2}; & \node (b1) {1}; \\
+\node (a1) {1}; & \node (a2) {2}; & \node (adots) {$\cdots$}; & \node (anm1) {$n-1$}; & \node (an) {$n$}; \\
+};
+\path
+(an) edge (bn)
+;
+\end{tikzpicture}
+\end{center}
+\[=\]
+\begin{center}
+\begin{tikzpicture}
+\matrix[matrix of math nodes
+,row sep=0.5in
+,column sep=0.15in
+,every node/.style={draw=none}
+]
+{
+\node (bn) {$n$}; & \node (bnm1) {$n-1$}; & \node (bdots) {$\cdots$}; & \node (b2) {2}; & \node (b1) {1}; \\
+\node (a1) {1}; & \node (a2) {2}; & \node (adots) {$\cdots$}; & \node (anm1) {$n-1$}; & \node (an) {$n$}; \\
+};
+\path
+(a1) edge (b1)
+(a1) edge (b2)
+%(a1) edge (bdots)
+(a1) edge (bnm1)
+(a1) edge (bn)
+(a2) edge (b1)
+(a2) edge (b2)
+%(a2) edge (bdots)
+(a2) edge (bnm1)
+(a2) edge (bn)
+%(adots) edge (b1)
+%(adots) edge (b2)
+%(adots) edge (bdots)
+%(adots) edge (bnm1)
+%(adots) edge (bn)
+(anm1) edge (b1)
+(anm1) edge (b2)
+%(anm1) edge (bdots)
+(anm1) edge (bnm1)
+(anm1) edge (bn)
+(an) edge (b1)
+(an) edge (b2)
+%(an) edge (bdots)
+(an) edge (bnm1)
+(an) edge (bn)
+;
+\end{tikzpicture}
+\end{center}
+\end{proof}
+
+Generalization to teams of sizes $m$ and $n$, with $m \ge n \ge 0$:
+\[
+1 + 2 + \dots + (n-1) + n(m-n+1) + (n-1) + \dots + 2 + 1 = m n.
+\]
+
+\begin{abstract}
+We give a visual proof of a well-known identity by interpreting it as counting, in two different ways, postgame handshakes between two $n$-person teams. We also generalize to teams of possibly different sizes.
+\end{abstract}
+
+\begin{thebibliography}{1}
+\bibitem{nelsen1993proofs}
+Nelsen, R.~B. (1993). \textit{Proofs Without Words: Exercises in Visual Thinking.\/} Washington, DC: Mathematical Association of America.
+\end{thebibliography}
+\vfill\eject
+
+\end{document}
