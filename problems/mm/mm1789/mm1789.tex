@@ -37,7 +37,7 @@ We use the Sherman-Morrison rank-1 update formulas:
 Let $D = \diag(a_1,a_2,\dots,a_n)$ and $e = (1, 1, \dots, 1)^T$.
 Then $A = D + t\, e\, e^T$, $D^{-1} = \diag(1/a_1,1/a_2,\dots,1/a_n)$, and $e^T D^{-1} e = s$.
 Taking $B=D$, $\beta=t$, and $u=v=e$ in \eqref{inv}, we obtain
-\[A^{-1} = (D + t\, e\, e^T)^{-1}
+\[A^{-1} = (D + t\, e\, e^T)^{-1} 
 = D^{-1} - \frac{t D^{-1} e\, e^T D^{-1}}{st + 1},\]
 which yields
 \[
