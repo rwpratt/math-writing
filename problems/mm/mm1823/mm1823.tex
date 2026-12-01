@@ -19,10 +19,10 @@ Let $n$ and $k$ be positive integers.  Find a closed-form expression for the num
 
 Let $a_{n,k}$ denote the number of such permutations.  Since at most $\lceil n / 2 \rceil$ entries can have the same parity, we have $a_{n,k} = 0$ for $k > \lceil n / 2 \rceil$.
 
-If $n$ is even, say $n = 2m$, the first entry can be either even or odd, and there are then $\binom{m}{k} k!$ choices for the first $k$ entries, $m$ choices for the $k+1$ entry, and $(2m-(k+1))!$ ways to permute the remaining entries.  Hence
+If $n$ is even, say $n = 2m$, the first entry can be either even or odd, there are then $\binom{m}{k} k!$ choices for the first $k$ entries, $m$ choices for the $k+1$ entry, and $(2m-(k+1))!$ ways to permute the remaining entries.  Hence,
 \[
 a_{2m,k} = 2 \binom{m}{k} k! m (2m-(k+1))!
-= 2 m \frac{m!(2m-k-1)!}{(m-k)!}
+= 2 m \frac{m!(2m-k-1)!}{(m-k)!} 
 \]
 for $k \le m$.
 
@@ -31,7 +31,7 @@ If $n$ is odd, say $n = 2m + 1$, we consider two cases.
 \item If the first entry is odd, there are $\binom{m+1}{k} k!$ choices for the first $k$ entries, $m$ choices for the $k+1$ entry, and $(2m+1-(k+1))!$ ways to permute the remaining entries.
 \item If the first entry is even, there are $\binom{m}{k} k!$ choices for the first $k$ entries, $m+1$ choices for the $k+1$ entry, and $(2m+1-(k+1))!$ ways to permute the remaining entries.
 \end{itemize}
-Hence
+Hence,
 \begin{align*}
 a_{2m+1,k} &= \binom{m+1}{k} k! m (2m+1-(k+1))! + \binom{m}{k} k! (m+1) (2m+1-(k+1))! \\
 &= \frac{(m+1)!m (2m-k)!}{(m+1-k)!}  + \frac{m!(m+1) (2m-k)!}{(m-k)!} \\
