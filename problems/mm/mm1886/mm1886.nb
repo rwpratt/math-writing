@@ -1,0 +1,522 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+
+(*** Wolfram Notebook File ***)
+(* http://www.wolfram.com/nb *)
+
+(* CreatedBy='Mathematica 8.0' *)
+
+(*CacheID: 234*)
+(* Internal cache information:
+NotebookFileLineBreakTest
+NotebookFileLineBreakTest
+NotebookDataPosition[       157,          7]
+NotebookDataLength[     18753,        512]
+NotebookOptionsPosition[     17835,        475]
+NotebookOutlinePosition[     18176,        490]
+CellTagsIndexPosition[     18133,        487]
+WindowFrame->Normal*)
+
+(* Beginning of Notebook Content *)
+Notebook[{
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"f", "[", "n_", "]"}], ":=", 
+  RowBox[{"Sum", "[", 
+   RowBox[{
+    RowBox[{
+     RowBox[{
+      RowBox[{"(", 
+       RowBox[{
+        RowBox[{"2", 
+         RowBox[{"k", "/", "n"}]}], "-", "1"}], ")"}], "^", "2"}], " ", 
+     RowBox[{"Binomial", "[", 
+      RowBox[{"n", ",", "k"}], "]"}]}], ",", 
+    RowBox[{"{", 
+     RowBox[{"k", ",", 
+      RowBox[{"Floor", "[", 
+       RowBox[{"n", "/", "2"}], "]"}], ",", "n"}], "}"}]}], "]"}]}]], "Input",
+ CellChangeTimes->{{3.53859659994172*^9, 3.53859661084972*^9}, {
+  3.53859664758672*^9, 3.53859665113172*^9}, {3.5385966897397203`*^9, 
+  3.53859672339472*^9}, {3.53859698446332*^9, 3.53859698565432*^9}, {
+  3.53859708233832*^9, 3.53859708459232*^9}, {3.5385972211613197`*^9, 
+  3.5385972529829197`*^9}}],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"Map", "[", 
+  RowBox[{"f", ",", 
+   RowBox[{"Range", "[", "128", "]"}]}], "]"}]], "Input",
+ CellChangeTimes->{{3.53859683150272*^9, 3.5385968421357203`*^9}, {
+  3.53859700305532*^9, 3.5385970314623203`*^9}, {3.53860028650382*^9, 
+  3.5386002866758204`*^9}}],
+
+Cell[BoxData[
+ RowBox[{"{", 
+  RowBox[{"2", ",", "1", ",", 
+   FractionBox["5", "3"], ",", "2", ",", 
+   FractionBox["18", "5"], ",", 
+   FractionBox["16", "3"], ",", 
+   FractionBox["69", "7"], ",", "16", ",", "30", ",", 
+   FractionBox["256", "5"], ",", 
+   FractionBox["1066", "11"], ",", 
+   FractionBox["512", "3"], ",", 
+   FractionBox["4228", "13"], ",", 
+   FractionBox["4096", "7"], ",", 
+   FractionBox["16813", "15"], ",", "2048", ",", 
+   FractionBox["66966", "17"], ",", 
+   FractionBox["65536", "9"], ",", 
+   FractionBox["267006", "19"], ",", 
+   FractionBox["131072", "5"], ",", "50732", ",", 
+   FractionBox["1048576", "11"], ",", 
+   FractionBox["4253090", "23"], ",", 
+   FractionBox["1048576", "3"], ",", 
+   FractionBox["16985228", "25"], ",", 
+   FractionBox["16777216", "13"], ",", 
+   FractionBox["67851764", "27"], ",", 
+   FractionBox["33554432", "7"], ",", 
+   FractionBox["271109896", "29"], ",", 
+   FractionBox["268435456", "15"], ",", 
+   FractionBox["1083436669", "31"], ",", "67108864", ",", 
+   FractionBox["393665906", "3"], ",", 
+   FractionBox["4294967296", "17"], ",", 
+   FractionBox["17309513974", "35"], ",", 
+   FractionBox["8589934592", "9"], ",", 
+   FractionBox["69197115436", "37"], ",", 
+   FractionBox["68719476736", "19"], ",", 
+   FractionBox["276645170134", "39"], ",", 
+   FractionBox["68719476736", "5"], ",", 
+   FractionBox["1106075748196", "41"], ",", 
+   FractionBox["1099511627776", "21"], ",", 
+   FractionBox["4422512778124", "43"], ",", 
+   FractionBox["2199023255552", "11"], ",", 
+   FractionBox["17683668608056", "45"], ",", 
+   FractionBox["17592186044416", "23"], ",", 
+   FractionBox["70711803791314", "47"], ",", 
+   FractionBox["8796093022208", "3"], ",", 
+   FractionBox["282764880857980", "49"], ",", 
+   FractionBox["281474976710656", "25"], ",", 
+   FractionBox["1130761853244076", "51"], ",", 
+   FractionBox["562949953421312", "13"], ",", 
+   FractionBox["4521966980442648", "53"], ",", 
+   FractionBox["4503599627370496", "27"], ",", 
+   FractionBox["18083932060397988", "55"], ",", 
+   FractionBox["4503599627370496", "7"], ",", "1268795473503128", ",", 
+   FractionBox["72057594037927936", "29"], ",", 
+   FractionBox["289232618368363112", "59"], ",", 
+   FractionBox["144115188075855872", "15"], ",", 
+   FractionBox["1156736491108939280", "61"], ",", 
+   FractionBox["1152921504606846976", "31"], ",", 
+   FractionBox["4626230654466614813", "63"], ",", "144115188075855872", ",", 
+   FractionBox["18502278138586599814", "65"], ",", 
+   FractionBox["18446744073709551616", "33"], ",", 
+   FractionBox["73999312425250449574", "67"], ",", 
+   FractionBox["36893488147419103232", "17"], ",", 
+   FractionBox["12867863009630545940", "3"], ",", 
+   FractionBox["295147905179352825856", "35"], ",", 
+   FractionBox["1183707906212318604686", "71"], ",", 
+   FractionBox["295147905179352825856", "9"], ",", 
+   FractionBox["4734326281255505667188", "73"], ",", 
+   FractionBox["4722366482869645213696", "37"], ",", 
+   FractionBox["18935416735803202597148", "75"], ",", 
+   FractionBox["9444732965739290427392", "19"], ",", 
+   FractionBox["75734597588701330120536", "77"], ",", 
+   FractionBox["75557863725914323419136", "39"], ",", 
+   FractionBox["302911880275387269476934", "79"], ",", 
+   FractionBox["37778931862957161709568", "5"], ",", 
+   FractionBox["134616438517433962979444", "9"], ",", 
+   FractionBox["1208925819614629174706176", "41"], ",", 
+   FractionBox["4845817197050154596958724", "83"], ",", 
+   FractionBox["2417851639229258349412352", "21"], ",", 
+   FractionBox["19381857543745971239258056", "85"], ",", 
+   FractionBox["19342813113834066795298816", "43"], ",", 
+   FractionBox["77522105934541352532855964", "87"], ",", 
+   FractionBox["19342813113834066795298816", "11"], ",", 
+   FractionBox["310068309940938065417869096", "89"], ",", 
+   FractionBox["309485009821345068724781056", "45"], ",", 
+   FractionBox["95399781318419809459413688", "7"], ",", 
+   FractionBox["618970019642690137449562112", "23"], ",", 
+   FractionBox["160016144704937234612469136", "3"], ",", 
+   FractionBox["4951760157141521099596496896", "47"], ",", 
+   FractionBox["19840909402323275445272417074", "95"], ",", 
+   FractionBox["1237940039285380274899124224", "3"], ",", 
+   FractionBox["79359490412506506959021942236", "97"], ",", 
+   FractionBox["79228162514264337593543950336", "49"], ",", 
+   FractionBox["317422202302236967512230409916", "99"], ",", 
+   FractionBox["158456325028528675187087900672", "25"], ",", 
+   FractionBox["1269628861885985562150326979832", "101"], ",", 
+   FractionBox["1267650600228229401496703205376", "51"], ",", 
+   FractionBox["5078287186583431922372043637660", "103"], ",", 
+   FractionBox["1267650600228229401496703205376", "13"], ",", 
+   FractionBox["2901754110085349007128199100504", "15"], ",", 
+   FractionBox["20282409603651670423947251286016", "53"], ",", 
+   FractionBox["81245796286062464130039558989944", "107"], ",", 
+   FractionBox["40564819207303340847894502572032", "27"], ",", 
+   FractionBox["324970513376454680254603630085680", "109"], ",", 
+   FractionBox["324518553658426726783156020576256", "55"], ",", 
+   FractionBox["1299833629250315726003616562180996", "111"], ",", 
+   FractionBox["162259276829213363391578010288128", "7"], ",", 
+   FractionBox["5199149315462672502028045987684408", "113"], ",", 
+   FractionBox["5192296858534827628530496329220096", "57"], ",", 
+   FractionBox["20795888386996085366026230537793048", "115"], ",", 
+   FractionBox["10384593717069655257060992658440192", "29"], ",", 
+   FractionBox["83180838196846364360521439586333616", "117"], ",", 
+   FractionBox["83076749736557242056487941267521536", "59"], ",", 
+   FractionBox["332712943941356545211682408513453256", "119"], ",", 
+   FractionBox["83076749736557242056487941267521536", "15"], ",", 
+   FractionBox["1330811846749511992946493833059383472", "121"], ",", 
+   FractionBox["1329227995784915872903807060280344576", "61"], ",", 
+   FractionBox["5323094111098248347265715321968594640", "123"], ",", 
+   FractionBox["2658455991569831745807614120560689152", "31"], ",", 
+   FractionBox["21291787670301699593286624423031786528", "125"], ",", 
+   FractionBox["21267647932558653966460912964485513216", "63"], ",", 
+   FractionBox["85164887580793387845631587242888432989", "127"], ",", 
+   "1329227995784915872903807060280344576"}], "}"}]], "Output",
+ CellChangeTimes->{
+  3.5385969624693203`*^9, {3.5385970053783197`*^9, 3.53859703200732*^9}, 
+   3.5385971181533203`*^9, 3.53859723485572*^9, 3.53859730135852*^9, 
+   3.5386002880908203`*^9}]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"Select", "[", 
+  RowBox[{
+   RowBox[{"Range", "[", "256", "]"}], ",", 
+   RowBox[{
+    RowBox[{"IntegerQ", "[", 
+     RowBox[{"f", "[", "#", "]"}], "]"}], "&"}]}], "]"}]], "Input",
+ CellChangeTimes->{{3.53859693574432*^9, 3.53859693628432*^9}, {
+  3.53859715841432*^9, 3.53859717712932*^9}, {3.53860030481882*^9, 
+  3.53860030498582*^9}, {3.53860034714282*^9, 3.53860035127182*^9}}],
+
+Cell[BoxData[
+ RowBox[{"{", 
+  RowBox[{
+  "1", ",", "2", ",", "4", ",", "8", ",", "9", ",", "16", ",", "21", ",", 
+   "32", ",", "57", ",", "64", ",", "128", ",", "237", ",", "256"}], 
+  "}"}]], "Output",
+ CellChangeTimes->{{3.53859696920332*^9, 3.53859699890932*^9}, 
+   3.5385971780213203`*^9, 3.5385972380381203`*^9, 3.5385972690665197`*^9, 
+   3.53859730270012*^9, {3.53860029156682*^9, 3.5386003059468203`*^9}, 
+   3.53860035212082*^9}]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"FactorInteger", "[", "%", "]"}]], "Input",
+ CellChangeTimes->{{3.53859719358032*^9, 3.5385971983923197`*^9}}],
+
+Cell[BoxData[
+ RowBox[{"{", 
+  RowBox[{
+   RowBox[{"{", 
+    RowBox[{"{", 
+     RowBox[{"1", ",", "1"}], "}"}], "}"}], ",", 
+   RowBox[{"{", 
+    RowBox[{"{", 
+     RowBox[{"2", ",", "1"}], "}"}], "}"}], ",", 
+   RowBox[{"{", 
+    RowBox[{"{", 
+     RowBox[{"2", ",", "2"}], "}"}], "}"}], ",", 
+   RowBox[{"{", 
+    RowBox[{"{", 
+     RowBox[{"2", ",", "3"}], "}"}], "}"}], ",", 
+   RowBox[{"{", 
+    RowBox[{"{", 
+     RowBox[{"3", ",", "2"}], "}"}], "}"}], ",", 
+   RowBox[{"{", 
+    RowBox[{"{", 
+     RowBox[{"2", ",", "4"}], "}"}], "}"}], ",", 
+   RowBox[{"{", 
+    RowBox[{
+     RowBox[{"{", 
+      RowBox[{"3", ",", "1"}], "}"}], ",", 
+     RowBox[{"{", 
+      RowBox[{"7", ",", "1"}], "}"}]}], "}"}], ",", 
+   RowBox[{"{", 
+    RowBox[{"{", 
+     RowBox[{"2", ",", "5"}], "}"}], "}"}], ",", 
+   RowBox[{"{", 
+    RowBox[{
+     RowBox[{"{", 
+      RowBox[{"3", ",", "1"}], "}"}], ",", 
+     RowBox[{"{", 
+      RowBox[{"19", ",", "1"}], "}"}]}], "}"}], ",", 
+   RowBox[{"{", 
+    RowBox[{"{", 
+     RowBox[{"2", ",", "6"}], "}"}], "}"}]}], "}"}]], "Output",
+ CellChangeTimes->{3.5385971990243196`*^9, 3.53859723997252*^9, 
+  3.53859727061092*^9, 3.53859730404172*^9}]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"f", "[", 
+  RowBox[{"2", "m"}], "]"}]], "Input",
+ CellChangeTimes->{{3.53859730589812*^9, 3.53859732343252*^9}}],
+
+Cell[BoxData[
+ RowBox[{
+  FractionBox["1", 
+   SuperscriptBox["m", "2"]], 
+  RowBox[{"(", 
+   RowBox[{
+    RowBox[{
+     SuperscriptBox["m", "2"], " ", 
+     RowBox[{"Binomial", "[", 
+      RowBox[{
+       RowBox[{"2", " ", "m"}], ",", 
+       RowBox[{"Floor", "[", "m", "]"}]}], "]"}], " ", 
+     RowBox[{"Hypergeometric2F1", "[", 
+      RowBox[{"1", ",", 
+       RowBox[{
+        RowBox[{
+         RowBox[{"-", "2"}], " ", "m"}], "+", 
+        RowBox[{"Floor", "[", "m", "]"}]}], ",", 
+       RowBox[{"1", "+", 
+        RowBox[{"Floor", "[", "m", "]"}]}], ",", 
+       RowBox[{"-", "1"}]}], "]"}]}], "-", 
+    RowBox[{"2", " ", "m", " ", 
+     RowBox[{"Binomial", "[", 
+      RowBox[{
+       RowBox[{"2", " ", "m"}], ",", 
+       RowBox[{"Floor", "[", "m", "]"}]}], "]"}], " ", 
+     RowBox[{"Floor", "[", "m", "]"}], " ", 
+     RowBox[{"Hypergeometric2F1", "[", 
+      RowBox[{"1", ",", 
+       RowBox[{
+        RowBox[{
+         RowBox[{"-", "2"}], " ", "m"}], "+", 
+        RowBox[{"Floor", "[", "m", "]"}]}], ",", 
+       RowBox[{"1", "+", 
+        RowBox[{"Floor", "[", "m", "]"}]}], ",", 
+       RowBox[{"-", "1"}]}], "]"}]}], "+", 
+    RowBox[{
+     RowBox[{"Binomial", "[", 
+      RowBox[{
+       RowBox[{"2", " ", "m"}], ",", 
+       RowBox[{"Floor", "[", "m", "]"}]}], "]"}], " ", 
+     SuperscriptBox[
+      RowBox[{"Floor", "[", "m", "]"}], "2"], " ", 
+     RowBox[{"Hypergeometric2F1", "[", 
+      RowBox[{"1", ",", 
+       RowBox[{
+        RowBox[{
+         RowBox[{"-", "2"}], " ", "m"}], "+", 
+        RowBox[{"Floor", "[", "m", "]"}]}], ",", 
+       RowBox[{"1", "+", 
+        RowBox[{"Floor", "[", "m", "]"}]}], ",", 
+       RowBox[{"-", "1"}]}], "]"}]}], "-", 
+    RowBox[{"2", " ", "m", " ", 
+     RowBox[{"Binomial", "[", 
+      RowBox[{
+       RowBox[{"2", " ", "m"}], ",", 
+       RowBox[{"1", "+", 
+        RowBox[{"Floor", "[", "m", "]"}]}]}], "]"}], " ", 
+     RowBox[{"Hypergeometric2F1", "[", 
+      RowBox[{"2", ",", 
+       RowBox[{"1", "-", 
+        RowBox[{"2", " ", "m"}], "+", 
+        RowBox[{"Floor", "[", "m", "]"}]}], ",", 
+       RowBox[{"2", "+", 
+        RowBox[{"Floor", "[", "m", "]"}]}], ",", 
+       RowBox[{"-", "1"}]}], "]"}]}], "+", 
+    RowBox[{"2", " ", 
+     RowBox[{"Binomial", "[", 
+      RowBox[{
+       RowBox[{"2", " ", "m"}], ",", 
+       RowBox[{"1", "+", 
+        RowBox[{"Floor", "[", "m", "]"}]}]}], "]"}], " ", 
+     RowBox[{"Floor", "[", "m", "]"}], " ", 
+     RowBox[{"Hypergeometric2F1", "[", 
+      RowBox[{"2", ",", 
+       RowBox[{"1", "-", 
+        RowBox[{"2", " ", "m"}], "+", 
+        RowBox[{"Floor", "[", "m", "]"}]}], ",", 
+       RowBox[{"2", "+", 
+        RowBox[{"Floor", "[", "m", "]"}]}], ",", 
+       RowBox[{"-", "1"}]}], "]"}]}], "+", 
+    RowBox[{
+     RowBox[{"Binomial", "[", 
+      RowBox[{
+       RowBox[{"2", " ", "m"}], ",", 
+       RowBox[{"1", "+", 
+        RowBox[{"Floor", "[", "m", "]"}]}]}], "]"}], " ", 
+     RowBox[{"HypergeometricPFQ", "[", 
+      RowBox[{
+       RowBox[{"{", 
+        RowBox[{"2", ",", "2", ",", 
+         RowBox[{"1", "-", 
+          RowBox[{"2", " ", "m"}], "+", 
+          RowBox[{"Floor", "[", "m", "]"}]}]}], "}"}], ",", 
+       RowBox[{"{", 
+        RowBox[{"1", ",", 
+         RowBox[{"2", "+", 
+          RowBox[{"Floor", "[", "m", "]"}]}]}], "}"}], ",", 
+       RowBox[{"-", "1"}]}], "]"}]}]}], ")"}]}]], "Output",
+ CellChangeTimes->{3.5385973085033197`*^9, 3.53859736213982*^9}]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"FullSimplify", "[", "%", "]"}]], "Input",
+ CellChangeTimes->{{3.53859740772302*^9, 3.53859741739502*^9}}],
+
+Cell[BoxData[
+ RowBox[{
+  FractionBox["1", 
+   SuperscriptBox["m", "2"]], 
+  RowBox[{"(", 
+   RowBox[{
+    RowBox[{
+     RowBox[{"(", 
+      RowBox[{"m", "-", 
+       RowBox[{"Floor", "[", "m", "]"}]}], ")"}], " ", 
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{
+        RowBox[{"Binomial", "[", 
+         RowBox[{
+          RowBox[{"2", " ", "m"}], ",", 
+          RowBox[{"Floor", "[", "m", "]"}]}], "]"}], " ", 
+        RowBox[{"(", 
+         RowBox[{"m", "-", 
+          RowBox[{"Floor", "[", "m", "]"}]}], ")"}], " ", 
+        RowBox[{"Hypergeometric2F1", "[", 
+         RowBox[{"1", ",", 
+          RowBox[{
+           RowBox[{
+            RowBox[{"-", "2"}], " ", "m"}], "+", 
+           RowBox[{"Floor", "[", "m", "]"}]}], ",", 
+          RowBox[{"1", "+", 
+           RowBox[{"Floor", "[", "m", "]"}]}], ",", 
+          RowBox[{"-", "1"}]}], "]"}]}], "-", 
+       RowBox[{"2", " ", 
+        RowBox[{"Binomial", "[", 
+         RowBox[{
+          RowBox[{"2", " ", "m"}], ",", 
+          RowBox[{"1", "+", 
+           RowBox[{"Floor", "[", "m", "]"}]}]}], "]"}], " ", 
+        RowBox[{"Hypergeometric2F1", "[", 
+         RowBox[{"2", ",", 
+          RowBox[{"1", "-", 
+           RowBox[{"2", " ", "m"}], "+", 
+           RowBox[{"Floor", "[", "m", "]"}]}], ",", 
+          RowBox[{"2", "+", 
+           RowBox[{"Floor", "[", "m", "]"}]}], ",", 
+          RowBox[{"-", "1"}]}], "]"}]}]}], ")"}]}], "+", 
+    RowBox[{
+     RowBox[{"Binomial", "[", 
+      RowBox[{
+       RowBox[{"2", " ", "m"}], ",", 
+       RowBox[{"1", "+", 
+        RowBox[{"Floor", "[", "m", "]"}]}]}], "]"}], " ", 
+     RowBox[{"HypergeometricPFQ", "[", 
+      RowBox[{
+       RowBox[{"{", 
+        RowBox[{"2", ",", "2", ",", 
+         RowBox[{"1", "-", 
+          RowBox[{"2", " ", "m"}], "+", 
+          RowBox[{"Floor", "[", "m", "]"}]}]}], "}"}], ",", 
+       RowBox[{"{", 
+        RowBox[{"1", ",", 
+         RowBox[{"2", "+", 
+          RowBox[{"Floor", "[", "m", "]"}]}]}], "}"}], ",", 
+       RowBox[{"-", "1"}]}], "]"}]}]}], ")"}]}]], "Output",
+ CellChangeTimes->{{3.5385974114826202`*^9, 3.53859742884542*^9}}]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"Table", "[", 
+  RowBox[{"%", ",", 
+   RowBox[{"{", 
+    RowBox[{"m", ",", "1", ",", "32"}], "}"}]}], "]"}]], "Input",
+ CellChangeTimes->{{3.5385974379246197`*^9, 3.53859745215182*^9}}],
+
+Cell[BoxData[
+ RowBox[{"{", 
+  RowBox[{"1", ",", "2", ",", 
+   FractionBox["16", "3"], ",", "16", ",", 
+   FractionBox["256", "5"], ",", 
+   FractionBox["512", "3"], ",", 
+   FractionBox["4096", "7"], ",", "2048", ",", 
+   FractionBox["65536", "9"], ",", 
+   FractionBox["131072", "5"], ",", 
+   FractionBox["1048576", "11"], ",", 
+   FractionBox["1048576", "3"], ",", 
+   FractionBox["16777216", "13"], ",", 
+   FractionBox["33554432", "7"], ",", 
+   FractionBox["268435456", "15"], ",", "67108864", ",", 
+   FractionBox["4294967296", "17"], ",", 
+   FractionBox["8589934592", "9"], ",", 
+   FractionBox["68719476736", "19"], ",", 
+   FractionBox["68719476736", "5"], ",", 
+   FractionBox["1099511627776", "21"], ",", 
+   FractionBox["2199023255552", "11"], ",", 
+   FractionBox["17592186044416", "23"], ",", 
+   FractionBox["8796093022208", "3"], ",", 
+   FractionBox["281474976710656", "25"], ",", 
+   FractionBox["562949953421312", "13"], ",", 
+   FractionBox["4503599627370496", "27"], ",", 
+   FractionBox["4503599627370496", "7"], ",", 
+   FractionBox["72057594037927936", "29"], ",", 
+   FractionBox["144115188075855872", "15"], ",", 
+   FractionBox["1152921504606846976", "31"], ",", "144115188075855872"}], 
+  "}"}]], "Output",
+ CellChangeTimes->{3.5385974526978197`*^9}]
+}, Open  ]]
+},
+WindowSize->{707, 761},
+WindowMargins->{{0, Automatic}, {Automatic, 0}},
+FrontEndVersion->"8.0 for Microsoft Windows (64-bit) (October 6, 2011)",
+StyleDefinitions->"Default.nb"
+]
+(* End of Notebook Content *)
+
+(* Internal cache information *)
+(*CellTagsOutline
+CellTagsIndex->{}
+*)
+(*CellTagsIndex
+CellTagsIndex->{}
+*)
+(*NotebookFileOutline
+Notebook[{
+Cell[557, 20, 788, 21, 31, "Input"],
+Cell[CellGroupData[{
+Cell[1370, 45, 281, 6, 31, "Input"],
+Cell[1654, 53, 6548, 124, 1585, "Output"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[8239, 182, 406, 9, 31, "Input"],
+Cell[8648, 193, 441, 9, 30, "Output"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[9126, 207, 133, 2, 31, "Input"],
+Cell[9262, 211, 1174, 40, 50, "Output"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[10473, 256, 136, 3, 31, "Input"],
+Cell[10612, 261, 3407, 99, 184, "Output"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[14056, 365, 129, 2, 31, "Input"],
+Cell[14188, 369, 2102, 61, 144, "Output"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[16327, 435, 208, 5, 31, "Input"],
+Cell[16538, 442, 1281, 30, 227, "Output"]
+}, Open  ]]
+}
+]
+*)
+
+(* End of internal cache information *)
+

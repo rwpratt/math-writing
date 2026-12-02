@@ -1,0 +1,15 @@
+proc optmodel;
+   set SCORES;
+   num a {n in 0..10} init a[n-1] + a[n-2] + 1;
+   a[0] = 1;
+   a[1] = 2;
+   for {n in 1..10} do;
+      put;
+      put n=;
+      SCORES = {0};
+      for {1..n} SCORES = union {s in SCORES} {s+1, s/2};
+      put SCORES=;
+      put (card(SCORES))=;
+      put a[n]=;
+   end;
+quit;

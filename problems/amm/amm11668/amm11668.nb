@@ -1,0 +1,366 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+
+(*** Wolfram Notebook File ***)
+(* http://www.wolfram.com/nb *)
+
+(* CreatedBy='Mathematica 8.0' *)
+
+(*CacheID: 234*)
+(* Internal cache information:
+NotebookFileLineBreakTest
+NotebookFileLineBreakTest
+NotebookDataPosition[       157,          7]
+NotebookDataLength[     10962,        356]
+NotebookOptionsPosition[      9713,        308]
+NotebookOutlinePosition[     10054,        323]
+CellTagsIndexPosition[     10011,        320]
+WindowFrame->Normal*)
+
+(* Beginning of Notebook Content *)
+Notebook[{
+
+Cell[CellGroupData[{
+Cell[BoxData[
+ RowBox[{"Sum", "[", 
+  RowBox[{
+   RowBox[{
+    RowBox[{
+     RowBox[{"(", 
+      RowBox[{"k", "-", "1"}], ")"}], "!"}], " ", 
+    RowBox[{"Binomial", "[", 
+     RowBox[{
+      RowBox[{"n", "-", "1"}], ",", 
+      RowBox[{"k", "-", "1"}]}], "]"}], 
+    RowBox[{"(", 
+     RowBox[{"-", 
+      RowBox[{"(", 
+       RowBox[{"n", "-", "k", "-", "1"}], ")"}]}], ")"}]}], ",", 
+   RowBox[{"{", 
+    RowBox[{"k", ",", "2", ",", "n"}], "}"}]}], "]"}]], "Input",
+ CellChangeTimes->{{3.560192379752344*^9, 3.5601924401683435`*^9}}],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"-", "1"}], "+", "n"}]], "Output",
+ CellChangeTimes->{{3.560192407809344*^9, 3.560192440839344*^9}}]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"Sum", "[", 
+  RowBox[{
+   RowBox[{
+    RowBox[{
+     RowBox[{"(", 
+      RowBox[{"k", "-", "1"}], ")"}], "!"}], " ", 
+    RowBox[{"Binomial", "[", 
+     RowBox[{
+      RowBox[{"n", "-", "1"}], ",", 
+      RowBox[{"k", "-", "1"}]}], "]"}], "k"}], ",", 
+   RowBox[{"{", 
+    RowBox[{"k", ",", "2", ",", "n"}], "}"}]}], "]"}]], "Input",
+ CellChangeTimes->{{3.5601925121333437`*^9, 3.5601925147413435`*^9}}],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"-", "1"}], "+", 
+  RowBox[{
+   RowBox[{"DifferenceRoot", "[", 
+    RowBox[{"Function", "[", 
+     RowBox[{
+      RowBox[{"{", 
+       RowBox[{"\[FormalY]", ",", "\[FormalN]"}], "}"}], ",", 
+      RowBox[{"{", 
+       RowBox[{
+        RowBox[{
+         RowBox[{
+          RowBox[{
+           RowBox[{"(", 
+            RowBox[{"1", "+", "\[FormalN]"}], ")"}], " ", 
+           RowBox[{"(", 
+            RowBox[{
+             RowBox[{"-", "\[FormalN]"}], "+", "n"}], ")"}], " ", 
+           RowBox[{"\[FormalY]", "[", "\[FormalN]", "]"}]}], "+", 
+          RowBox[{
+           RowBox[{"(", 
+            RowBox[{
+             SuperscriptBox["\[FormalN]", "2"], "-", "n", "-", 
+             RowBox[{"\[FormalN]", " ", "n"}]}], ")"}], " ", 
+           RowBox[{"\[FormalY]", "[", 
+            RowBox[{"1", "+", "\[FormalN]"}], "]"}]}], "+", 
+          RowBox[{"\[FormalN]", " ", 
+           RowBox[{"\[FormalY]", "[", 
+            RowBox[{"2", "+", "\[FormalN]"}], "]"}]}]}], "\[Equal]", "0"}], 
+        ",", 
+        RowBox[{
+         RowBox[{"\[FormalY]", "[", "1", "]"}], "\[Equal]", "0"}], ",", 
+        RowBox[{
+         RowBox[{"\[FormalY]", "[", "2", "]"}], "\[Equal]", "1"}]}], "}"}]}], 
+     "]"}], "]"}], "[", 
+   RowBox[{"1", "+", "n"}], "]"}]}]], "Output",
+ CellChangeTimes->{3.560192517644344*^9}]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"Sum", "[", 
+  RowBox[{
+   RowBox[{
+    RowBox[{
+     RowBox[{"(", 
+      RowBox[{"k", "-", "1"}], ")"}], "!"}], " ", 
+    RowBox[{"Binomial", "[", 
+     RowBox[{
+      RowBox[{"n", "-", "1"}], ",", 
+      RowBox[{"k", "-", "1"}]}], "]"}]}], ",", 
+   RowBox[{"{", 
+    RowBox[{"k", ",", "2", ",", "n"}], "}"}]}], "]"}]], "Input",
+ CellChangeTimes->{{3.5601925294753437`*^9, 3.5601925333333435`*^9}, {
+  3.560192566867344*^9, 3.560192574773344*^9}}],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"-", "1"}], "+", 
+  RowBox[{
+   RowBox[{"DifferenceRoot", "[", 
+    RowBox[{"Function", "[", 
+     RowBox[{
+      RowBox[{"{", 
+       RowBox[{"\[FormalY]", ",", "\[FormalN]"}], "}"}], ",", 
+      RowBox[{"{", 
+       RowBox[{
+        RowBox[{
+         RowBox[{
+          RowBox[{
+           RowBox[{"(", 
+            RowBox[{
+             RowBox[{"-", "\[FormalN]"}], "+", "n"}], ")"}], " ", 
+           RowBox[{"\[FormalY]", "[", "\[FormalN]", "]"}]}], "+", 
+          RowBox[{
+           RowBox[{"(", 
+            RowBox[{
+             RowBox[{"-", "1"}], "+", "\[FormalN]", "-", "n"}], ")"}], " ", 
+           RowBox[{"\[FormalY]", "[", 
+            RowBox[{"1", "+", "\[FormalN]"}], "]"}]}], "+", 
+          RowBox[{"\[FormalY]", "[", 
+           RowBox[{"2", "+", "\[FormalN]"}], "]"}]}], "\[Equal]", "0"}], ",", 
+        RowBox[{
+         RowBox[{"\[FormalY]", "[", "1", "]"}], "\[Equal]", "0"}], ",", 
+        RowBox[{
+         RowBox[{"\[FormalY]", "[", "2", "]"}], "\[Equal]", "1"}]}], "}"}]}], 
+     "]"}], "]"}], "[", 
+   RowBox[{"1", "+", "n"}], "]"}]}]], "Output",
+ CellChangeTimes->{
+  3.5601925351093435`*^9, {3.5601925693893437`*^9, 3.560192575490344*^9}}]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"FullSimplify", "[", 
+  RowBox[{
+   RowBox[{"Out", "[", "7", "]"}], ",", 
+   RowBox[{"{", 
+    RowBox[{
+     RowBox[{"n", ">", "2"}], ",", 
+     RowBox[{"Element", "[", 
+      RowBox[{"n", ",", "Integers"}], "]"}]}], "}"}]}], "]"}]], "Input",
+ CellChangeTimes->{{3.560192580637344*^9, 3.5601926155503435`*^9}}],
+
+Cell[BoxData[
+ RowBox[{
+  StyleBox[
+   RowBox[{"FullSimplify", "::", "infd"}], "MessageName"], 
+  RowBox[{
+  ":", " "}], "\<\"Expression \[NoBreak]\\!\\(Gamma[\\(\\(1 - n\\)\\)]\\)\
+\[NoBreak] simplified to \[NoBreak]\\!\\(ComplexInfinity\\)\[NoBreak]. \\!\\(\
+\\*ButtonBox[\\\"\[RightSkeleton]\\\", ButtonStyle->\\\"Link\\\", \
+ButtonFrame->None, ButtonData:>\\\"paclet:ref/message/FullSimplify/infd\\\", \
+ButtonNote -> \\\"FullSimplify::infd\\\"]\\)\"\>"}]], "Message", "MSG",
+ CellChangeTimes->{{3.560192603809344*^9, 3.560192616214344*^9}}],
+
+Cell[BoxData[
+ RowBox[{
+  StyleBox[
+   RowBox[{"FullSimplify", "::", "infd"}], "MessageName"], 
+  RowBox[{
+  ":", " "}], "\<\"Expression \
+\[NoBreak]\\!\\(\\(\\(-\\(\\(ExpIntegralE[\\(\\(\\(\\(2 - n\\)\\), \
+1\\)\\)]\\)\\)\\)\\)\\\\ \\(\\(Gamma[\\(\\(1 - n\\)\\)]\\)\\)\\)\[NoBreak] \
+simplified to \[NoBreak]\\!\\(ComplexInfinity\\)\[NoBreak]. \
+\\!\\(\\*ButtonBox[\\\"\[RightSkeleton]\\\", ButtonStyle->\\\"Link\\\", \
+ButtonFrame->None, ButtonData:>\\\"paclet:ref/message/FullSimplify/infd\\\", \
+ButtonNote -> \\\"FullSimplify::infd\\\"]\\)\"\>"}]], "Message", "MSG",
+ CellChangeTimes->{{3.560192603809344*^9, 3.560192616216344*^9}}],
+
+Cell[BoxData[
+ RowBox[{
+  StyleBox[
+   RowBox[{"FullSimplify", "::", "infd"}], "MessageName"], 
+  RowBox[{
+  ":", " "}], "\<\"Expression \[NoBreak]\\!\\(n\\\\ \\(\\(ExpIntegralE[\\(\\(\
+\\(\\(2 - n\\)\\), 1\\)\\)]\\)\\)\\\\ \\(\\(Gamma[\\(\\(1 - n\\)\\)]\\)\\)\\)\
+\[NoBreak] simplified to \[NoBreak]\\!\\(ComplexInfinity\\)\[NoBreak]. \\!\\(\
+\\*ButtonBox[\\\"\[RightSkeleton]\\\", ButtonStyle->\\\"Link\\\", \
+ButtonFrame->None, ButtonData:>\\\"paclet:ref/message/FullSimplify/infd\\\", \
+ButtonNote -> \\\"FullSimplify::infd\\\"]\\)\"\>"}]], "Message", "MSG",
+ CellChangeTimes->{{3.560192603809344*^9, 3.560192616217344*^9}}],
+
+Cell[BoxData[
+ RowBox[{
+  StyleBox[
+   RowBox[{"General", "::", "stop"}], "MessageName"], 
+  RowBox[{
+  ":", " "}], "\<\"Further output of \
+\[NoBreak]\\!\\(\\*StyleBox[\\(FullSimplify :: infd\\), \
+\\\"MessageName\\\"]\\)\[NoBreak] will be suppressed during this calculation. \
+\\!\\(\\*ButtonBox[\\\"\[RightSkeleton]\\\", ButtonStyle->\\\"Link\\\", \
+ButtonFrame->None, ButtonData:>\\\"paclet:ref/message/General/stop\\\", \
+ButtonNote -> \\\"General::stop\\\"]\\)\"\>"}]], "Message", "MSG",
+ CellChangeTimes->{{3.560192603809344*^9, 3.5601926162183437`*^9}}],
+
+Cell[BoxData["Indeterminate"], "Output",
+ CellChangeTimes->{{3.5601925883143435`*^9, 3.560192616219344*^9}}]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{
+   RowBox[{"(", 
+    RowBox[{"k", "-", "1"}], ")"}], "!"}], " ", 
+  RowBox[{"Binomial", "[", 
+   RowBox[{
+    RowBox[{"n", "-", "1"}], ",", 
+    RowBox[{"k", "-", "1"}]}], "]"}], 
+  RowBox[{"(", 
+   RowBox[{"-", 
+    RowBox[{"(", 
+     RowBox[{"n", "-", "k", "-", "1"}], ")"}]}], ")"}]}]], "Input",
+ CellChangeTimes->{{3.560192634801344*^9, 3.560192639585344*^9}}],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"(", 
+   RowBox[{"1", "+", "k", "-", "n"}], ")"}], " ", 
+  RowBox[{"Binomial", "[", 
+   RowBox[{
+    RowBox[{
+     RowBox[{"-", "1"}], "+", "n"}], ",", 
+    RowBox[{
+     RowBox[{"-", "1"}], "+", "k"}]}], "]"}], " ", 
+  RowBox[{
+   RowBox[{"(", 
+    RowBox[{
+     RowBox[{"-", "1"}], "+", "k"}], ")"}], "!"}]}]], "Output",
+ CellChangeTimes->{3.560192640453344*^9}]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"FullSimplify", "[", "%", "]"}]], "Input",
+ CellChangeTimes->{{3.560192643519344*^9, 3.5601926505173435`*^9}}],
+
+Cell[BoxData[
+ FractionBox[
+  RowBox[{
+   RowBox[{"(", 
+    RowBox[{"1", "+", "k", "-", "n"}], ")"}], " ", 
+   RowBox[{"Gamma", "[", "n", "]"}]}], 
+  RowBox[{"Gamma", "[", 
+   RowBox[{"1", "-", "k", "+", "n"}], "]"}]]], "Output",
+ CellChangeTimes->{{3.5601926478923435`*^9, 3.5601926509553437`*^9}}]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"Sum", "[", 
+  RowBox[{"%", ",", 
+   RowBox[{"{", 
+    RowBox[{"k", ",", "2", ",", "n"}], "}"}]}], "]"}]], "Input",
+ CellChangeTimes->{{3.560192708971344*^9, 3.560192716500344*^9}}],
+
+Cell[BoxData[
+ FractionBox[
+  RowBox[{"Gamma", "[", "n", "]"}], 
+  RowBox[{"Gamma", "[", 
+   RowBox[{
+    RowBox[{"-", "1"}], "+", "n"}], "]"}]]], "Output",
+ CellChangeTimes->{3.560192717044344*^9}]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"FullSimplify", "[", "%", "]"}]], "Input",
+ CellChangeTimes->{{3.560192718861344*^9, 3.560192724716344*^9}}],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"-", "1"}], "+", "n"}]], "Output",
+ CellChangeTimes->{{3.560192722020344*^9, 3.5601927254093437`*^9}}]
+}, Open  ]]
+},
+WindowSize->{707, 761},
+WindowMargins->{{0, Automatic}, {Automatic, 0}},
+FrontEndVersion->"8.0 for Microsoft Windows (64-bit) (October 6, 2011)",
+StyleDefinitions->"Default.nb"
+]
+(* End of Notebook Content *)
+
+(* Internal cache information *)
+(*CellTagsOutline
+CellTagsIndex->{}
+*)
+(*CellTagsIndex
+CellTagsIndex->{}
+*)
+(*NotebookFileOutline
+Notebook[{
+Cell[CellGroupData[{
+Cell[579, 22, 536, 17, 31, "Input"],
+Cell[1118, 41, 134, 3, 30, "Output"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[1289, 49, 427, 13, 31, "Input"],
+Cell[1719, 64, 1338, 37, 57, "Output"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[3094, 106, 471, 14, 31, "Input"],
+Cell[3568, 122, 1207, 33, 57, "Output"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[4812, 160, 333, 9, 31, "Input"],
+Cell[5148, 171, 545, 10, 21, "Message"],
+Cell[5696, 183, 637, 12, 21, "Message"],
+Cell[6336, 197, 628, 11, 21, "Message"],
+Cell[6967, 210, 561, 11, 21, "Message"],
+Cell[7531, 223, 108, 1, 30, "Output"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[7676, 229, 399, 13, 31, "Input"],
+Cell[8078, 244, 398, 14, 30, "Output"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[8513, 263, 133, 2, 31, "Input"],
+Cell[8649, 267, 299, 8, 49, "Output"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[8985, 280, 204, 5, 31, "Input"],
+Cell[9192, 287, 198, 6, 49, "Output"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[9427, 298, 131, 2, 31, "Input"],
+Cell[9561, 302, 136, 3, 30, "Output"]
+}, Open  ]]
+}
+]
+*)
+
+(* End of internal cache information *)
+

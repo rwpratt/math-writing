@@ -1,0 +1,10 @@
+proc optmodel;
+   for {n in 1..1e6} do;
+      if (and {k in 1..n} (mod(n,floor(n/k)) = 0)) then put n @@;
+   end;
+   put;
+   for {n in 1..1e6} do;
+      if (and {k in 1..n} (mod(n,ceil(n/k)) = 0)) then put n @@;
+   end;
+   put;
+quit;

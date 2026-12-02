@@ -1,0 +1,55 @@
+proc optmodel printlevel=0;
+   num nmax = 5;
+   num kmax = 5;
+   set NSET = 1..nmax;
+   set KSET = 1..kmax;
+   num n;
+   num k;
+   var M {0..k};
+   con Recurrence {i in 0..k}:
+      M[i] = (if i = k then 0 else 1 + (1/n)*M[i+1] + (1-1/n)*M[0]);
+
+   num f {i in 0..k} = sum {j in i+1..k} n^j;
+   num a {NSET, KSET};
+   do n = NSET;
+      do k = KSET;
+         solve noobj;
+         put n= k= M[*]=;
+         put n= k= f[*]=;
+         a[n,k] = M[0];
+      end;
+   end;
+   print a;
+quit;
+
+proc optmodel;
+   num nmax = 5;
+   num kmax = 5;
+   set NSET = 1..nmax;
+   set KSET = 1..kmax;
+   num n;
+   num k;
+   num num_trials = 1e4;
+   set TRIALS = 1..num_trials;
+   num X {NSET, KSET, TRIALS}; /* number of drawings */
+   num num_draws, num_ones;
+   do n = NSET;
+      do k = KSET;
+         for {trial in TRIALS} do;
+            num_draws = 0;
+            num_ones = 0;
+            do until (num_ones = k);
+               num_draws = num_draws + 1;
+               if rand('UNIFORM') < 1/n then num_ones = num_ones + 1;
+               else num_ones = 0;
+            end;
+            X[n,k,trial] = num_draws;
+         end;
+      end;
+   end;
+   num EX {nn in NSET, kk in KSET} = (sum {trial in TRIALS} X[nn,kk,trial]) / num_trials;
+   num formula {nn in NSET, kk in KSET} = sum {j in 1..kk} nn^j;
+   num error {nn in NSET, kk in KSET} = EX[nn,kk] - formula[nn,kk];
+   num relative_error {nn in NSET, kk in KSET} = error[nn,kk] / formula[nn,kk];
+   print EX formula error relative_error;
+quit;

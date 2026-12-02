@@ -1,0 +1,11 @@
+proc optmodel;
+	num kmax = 200;
+	num f {k in 1..kmax} = (if k = 1 then 1 else 1 - min(f[k-1],f[ceil(k/2)]));
+	set WINNING = {k in 1..kmax: f[k] = 1};
+	set LOSING = 1..kmax diff WINNING;
+	put WINNING=;
+	for {k in WINNING inter 1..kmax by 2} put k= k= binary8.;
+	put LOSING=;
+	put (WINNING inter 1..kmax by 2)=; 
+	put (LOSING inter 2..kmax by 2)=;
+quit;

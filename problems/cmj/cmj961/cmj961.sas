@@ -1,0 +1,10 @@
+proc optmodel;
+	num x;
+	num a = arsin((x+3)/sqrt(12+4*x^2));
+	num b = arsin((x-3)/sqrt(12+4*x^2));
+	do x = -1 to 1 by 0.1;
+		put x= a= b= (a-b)= (sin(a-b))=;
+	end;
+	put (2*constant('PI')/3)=;
+	put (sqrt(3)/2)=;
+quit;
